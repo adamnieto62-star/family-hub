@@ -485,6 +485,446 @@
     }
 
     /* =========================================================================
+       3B. NEW: WEATHER PILL, FORECAST MODAL, COUNTDOWNS & REWARDS STORE
+       ========================================================================= */
+    .weather-pill {
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .weather-pill:hover { background: var(--surface-soft); border-color: var(--accent); }
+    .weather-pill:active { transform: scale(0.96); }
+    .weather-pill-hl { color: var(--text-muted); font-weight: 600; font-size: 12px; }
+
+    .forecast-current {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      margin-bottom: 14px;
+    }
+    .forecast-temp-big { font-size: 40px; font-weight: 800; line-height: 1; }
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .forecast-day {
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+    }
+    .forecast-day-name { font-size: 12px; font-weight: 800; color: var(--text-muted); }
+    .forecast-day-icon { font-size: 24px; line-height: 1; }
+    .forecast-day-hl { font-size: 12px; font-weight: 800; }
+    .forecast-day-precip { font-size: 11px; font-weight: 700; color: var(--accent); }
+
+    .city-results {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .city-result-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .city-result-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Event Countdowns Strip */
+    .countdown-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .countdown-pill:active { transform: scale(0.96); }
+    .countdown-pill.past { opacity: 0.6; }
+    .countdown-days {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .countdown-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.5px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .countdown-add-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    /* Star Rewards Store */
+    .wallet-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      flex-shrink: 0;
+    }
+    .wallet-card {
+      min-width: 175px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+    }
+    .wallet-card:active { transform: scale(0.97); }
+    .wallet-card.selected {
+      border-color: var(--warning);
+      background: var(--dinner-bg);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+    }
+    .wallet-stars {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--warning);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rewards-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 16px;
+    }
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .reward-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .reward-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .reward-emoji { font-size: 36px; line-height: 1; }
+    .reward-price {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--warning-soft);
+      color: var(--dinner-text);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .reward-title { font-size: calc(17px * var(--text-scale)); font-weight: 800; margin: 0; line-height: 1.25; }
+    .reward-note { font-size: 13px; color: var(--text-muted); margin: 4px 0 0; line-height: 1.35; }
+    .reward-btn-disabled {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: not-allowed;
+    }
+
+    .redemption-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+    .redemption-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 13px;
+    }
+    .redemption-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .night-weather {
+      font-size: 20px;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.50);
+      margin-top: 10px;
+    }
+
+    /* =========================================================================
+       3C. VIEW 0: DASHBOARD (At-a-Glance Family Home Screen)
+       ========================================================================= */
+    .dash-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 14px;
+      min-height: 0;
+    }
+
+    .dash-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dash-greeting {
+      font-size: calc(18px * var(--text-scale));
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .dash-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .dash-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dash-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dash-card-title {
+      font-size: calc(16px * var(--text-scale));
+      font-weight: 800;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dash-link-btn {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      white-space: nowrap;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    [data-theme="dark"] .dash-link-btn { color: var(--accent); }
+    .dash-link-btn:active { transform: scale(0.96); }
+
+    .dash-weather-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .dash-weather-temp {
+      font-size: calc(36px * var(--text-scale));
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .dash-mini-forecast {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .dash-mini-day {
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+    }
+
+    .dash-meal-box {
+      background: var(--dinner-bg);
+      border: 1.5px solid var(--dinner-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+    .dash-meal-box:active { transform: scale(0.985); }
+
+    .dash-routine-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dash-routine-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: calc(13px * var(--text-scale));
+      font-weight: 700;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .dash-routine-chip:active { transform: scale(0.96); }
+    .dash-routine-chip.done {
+      background: var(--success-soft);
+      border-color: var(--done-border);
+      color: var(--done-text);
+      text-decoration: line-through;
+    }
+
+    .dash-member-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .dash-member-tile {
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .dash-member-tile:hover { border-color: var(--accent); }
+    .dash-member-tile:active { transform: scale(0.97); }
+
+    .dash-tomorrow-box {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .dash-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
        4. VIEW 1: CALENDAR
        ========================================================================= */
     .cal-range-label {
@@ -1149,7 +1589,9 @@
       .week-grid { grid-template-columns: 1fr; }
       .chores-grid.cols-2, .chores-grid.cols-3, .chores-grid.cols-4 { grid-template-columns: 1fr; }
       .meal-grid-full { grid-template-columns: 1fr; }
-      .top-action-btn .btn-label { display: none; }
+      .top-action-btn .btn-label, .weather-pill-hl { display: none; }
+      .forecast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dash-mini-forecast { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .topbar { padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px; }
       .content { padding: 12px 14px 16px; }
     }
@@ -1167,7 +1609,12 @@
         </svg>
       </div>
 
-      <button class="nav-btn active" data-tab="calendar" onclick="switchTab('calendar')">
+      <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Home</span>
+      </button>
+
+      <button class="nav-btn" data-tab="calendar" onclick="switchTab('calendar')">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         <span>Calendar</span>
       </button>
@@ -1180,6 +1627,11 @@
       <button class="nav-btn" data-tab="chores" onclick="switchTab('chores')">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
         <span>Chores</span>
+      </button>
+
+      <button class="nav-btn" data-tab="rewards" onclick="switchTab('rewards')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon stroke-linecap="round" stroke-linejoin="round" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Rewards</span>
       </button>
 
       <button class="nav-btn" data-tab="mealplan" onclick="switchTab('mealplan')">
@@ -1210,7 +1662,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <div>
-            <h1 id="headerTitle" class="topbar-title">Calendar</h1>
+            <h1 id="headerTitle" class="topbar-title">Dashboard</h1>
             <div class="topbar-clock-row">
               <span id="liveClock" class="topbar-clock-time">--:--</span>
               <span>•</span>
@@ -1220,6 +1672,12 @@
         </div>
 
         <div class="topbar-right">
+          <!-- Live Local Weather Pill -->
+          <button id="weatherPill" class="weather-pill" onclick="openWeatherModal()" title="View 5-Day Forecast">
+            <span>☀️</span>
+            <span>--°</span>
+          </button>
+
           <!-- Persistent Dark/Light Mode Toggle -->
           <button id="themeToggleBtn" class="top-action-btn" onclick="toggleQuickTheme()" title="Switch Light / Dark Mode">
             <svg id="themeToggleIcon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
@@ -1243,9 +1701,11 @@
 
       <!-- Dynamic Views -->
       <main class="content">
-        <section id="view-calendar" class="view-section active"></section>
+        <section id="view-dashboard" class="view-section active"></section>
+        <section id="view-calendar" class="view-section"></section>
         <section id="view-routines" class="view-section"></section>
         <section id="view-chores" class="view-section"></section>
+        <section id="view-rewards" class="view-section"></section>
         <section id="view-mealplan" class="view-section"></section>
         <section id="view-lists" class="view-section"></section>
         <section id="view-settings" class="view-section"></section>
@@ -1257,6 +1717,7 @@
   <div id="nightOverlay" class="night-overlay" onclick="toggleNightMode(false)">
     <div id="nightClock" class="night-clock">12:00</div>
     <div id="nightDate" class="night-date">Monday, January 1</div>
+    <div id="nightWeather" class="night-weather"></div>
     <div class="night-hint">Tap anywhere to wake</div>
   </div>
 
@@ -1273,6 +1734,7 @@
     const CONFIG_KEY = 'familyHub_config';
     const PREFS_KEY = 'familyHub_prefs';
     const CACHE_KEY = 'familyHub_cache';
+    const WEATHER_CACHE_KEY = 'familyHub_weather';
 
     const DEFAULT_CALENDARS = [
       { id: 'adam.nieto62@gmail.com', label: 'Adam', color: '#3B82F6' },
@@ -1280,6 +1742,8 @@
     ];
 
     const ROUTINE_EMOJIS = ['🦷', '👕', '🥣', '🎒', '👟', '🛁', '🩳', '📚', '🧸', '🌙', '💧', '🛏️', '🧴', '✨'];
+    const REWARD_EMOJIS = ['🎬', '🍦', '🍕', '🎮', '🛌', '🛍️', '🧁', '🎳', '🦖', '💵'];
+    const COUNTDOWN_EMOJIS = ['🏖️', '🎂', '🎄', '✈️', '🏀', '🤸', '🎉', '🏕️', '🎓', '❤️'];
     const MEMBER_COLORS = ['#3B82F6', '#EC4899', '#F59E0B', '#10B981', '#8B5CF6', '#EF4444', '#06B6D4', '#6366F1'];
 
     function offsetISO(daysOffset, hour, minute = 0) {
@@ -1351,6 +1815,20 @@
           { id: 'l3', listName: 'Groceries', text: 'Diapers & wipes', done: true },
           { id: 'l4', listName: 'Household To-Do', text: 'Change HVAC air filter', done: false },
           { id: 'l5', listName: 'Household To-Do', text: 'Wash stroller seat cover', done: false }
+        ],
+        rewards: [
+          { id: 'rw1', title: 'Ice Cream Trip', emoji: '🍦', cost: 10, note: 'Pick your favorite scoop!' },
+          { id: 'rw2', title: 'Pick Family Movie', emoji: '🎬', cost: 8, note: 'You choose Friday movie night' },
+          { id: 'rw3', title: 'Stay Up 20 Min Late', emoji: '🛌', cost: 12, note: 'Weekend bedtime bonus' },
+          { id: 'rw4', title: '30 Min Extra Game Time', emoji: '🎮', cost: 6, note: 'After routines are done' },
+          { id: 'rw5', title: 'Choose Friday Dinner', emoji: '🍕', cost: 15, note: 'Any family favorite' },
+          { id: 'rw6', title: 'Bakery Treat', emoji: '🧁', cost: 8, note: 'Cupcake or cookie pick' }
+        ],
+        redemptions: [],
+        countdowns: [
+          { id: 'cd1', title: 'New Year\'s Day', date: toLocalDateKey(new Date(Date.now() + 4 * 86400000)), emoji: '🎉', color: '#8B5CF6' },
+          { id: 'cd2', title: 'Gymnastics Showcase', date: toLocalDateKey(new Date(Date.now() + 18 * 86400000)), emoji: '🤸', color: '#EC4899' },
+          { id: 'cd3', title: 'Family Camping Trip', date: toLocalDateKey(new Date(Date.now() + 34 * 86400000)), emoji: '🏕️', color: '#10B981' }
         ],
         mealPlan: {
           weekTitle: 'Week 1 (Sun Jan 3 – Sat Jan 9, 2027)',
@@ -1426,18 +1904,16 @@
     // Preserve any existing saved credentials from earlier versions
     function loadConfig() {
       try {
-        const direct = localStorage.getItem(CONFIG_KEY);
-        if (direct) {
-          const parsed = JSON.parse(direct);
-          if (parsed && (parsed.url || parsed.pin)) return { url: parsed.url || '', pin: parsed.pin || '' };
-        }
-        // Fallback migration from older keys
-        const legacyCreds = localStorage.getItem('family_hub_creds_v1');
-        if (legacyCreds) {
-          const p = JSON.parse(legacyCreds);
-          if (p && p.scriptUrl) {
-            const migrated = { url: p.scriptUrl, pin: p.apiToken || '' };
-            localStorage.setItem(CONFIG_KEY, JSON.stringify(migrated));
+        const candidateKeys = [CONFIG_KEY, 'familyHubConfig', 'familyHubSettings', 'family_hub_config', 'family_hub_creds_v1'];
+        for (const k of candidateKeys) {
+          const raw = localStorage.getItem(k);
+          if (!raw) continue;
+          const p = JSON.parse(raw);
+          const url = p.url || p.scriptUrl || p.webAppUrl || '';
+          const pin = p.pin || p.apiToken || p.token || '';
+          if (url || pin) {
+            const migrated = { url, pin };
+            if (k !== CONFIG_KEY) localStorage.setItem(CONFIG_KEY, JSON.stringify(migrated));
             return migrated;
           }
         }
@@ -1458,29 +1934,46 @@
     }
 
     function loadPrefs() {
+      const defaults = {
+        themeMode: 'light',
+        clock24h: false,
+        largeText: false,
+        showNutrition: true,
+        weather: { city: 'Tucson, AZ', lat: 32.2226, lon: -110.9747, unit: 'fahrenheit' }
+      };
       try {
         const raw = localStorage.getItem(PREFS_KEY) || localStorage.getItem('family_hub_prefs_v1');
-        if (raw) return { themeMode: 'light', clock24h: false, largeText: false, showNutrition: true, ...JSON.parse(raw) };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...defaults, ...parsed, weather: { ...defaults.weather, ...(parsed.weather || {}) } };
+        }
       } catch (e) {}
-      return { themeMode: 'light', clock24h: false, largeText: false, showNutrition: true };
+      return defaults;
     }
 
     function savePrefs() {
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
       document.body.classList.toggle('large-text', Boolean(prefs.largeText));
+      document.documentElement.setAttribute('data-text-size', prefs.largeText ? 'large' : 'standard');
       applyTheme();
       updateClock();
     }
 
     function loadCachedData() {
+      const demo = createDemoData();
       try {
         const raw = localStorage.getItem(CACHE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.members)) return parsed;
+          if (parsed && Array.isArray(parsed.members)) {
+            if (!Array.isArray(parsed.rewards)) parsed.rewards = demo.rewards;
+            if (!Array.isArray(parsed.redemptions)) parsed.redemptions = [];
+            if (!Array.isArray(parsed.countdowns)) parsed.countdowns = demo.countdowns;
+            return parsed;
+          }
         }
       } catch (e) {}
-      return createDemoData();
+      return demo;
     }
 
     function saveCachedData() {
@@ -1496,17 +1989,20 @@
     let customListNames = ['Groceries', 'Household To-Do'];
 
     const ui = {
-      tab: 'calendar',
-      calMode: 'week', // 'week' | 'month'
+      tab: 'dashboard',
+      calMode: 'week', // 'week' | 'month' | 'day'
       calAnchor: new Date(),
       calFilter: 'all',
       routinePeriod: 'Auto', // 'Auto' | 'Morning' | 'Night' | 'Both'
       choreFilter: 'All Day', // 'All Day' | 'Morning' | 'Afternoon' | 'Evening'
       mealMode: 'dinner', // 'dinner' | 'full'
+      selectedShopperId: null,
+      weatherData: null,
       syncState: 'demo', // 'demo' | 'syncing' | 'connected' | 'error'
       syncError: '',
       lastSynced: null,
-      refreshTimer: null
+      refreshTimer: null,
+      weatherTimer: null
     };
 
     function getEffectiveTheme() {
@@ -1603,6 +2099,25 @@
         return { headline: match[1].trim(), full: raw };
       }
       return { headline: raw, full: '' };
+    }
+
+    function getMealDayMatches() {
+      const days = (appData.mealPlan && Array.isArray(appData.mealPlan.days)) ? appData.mealPlan.days : [];
+      const now = new Date();
+      const todayMonthDay = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase();
+      const todayWeekday = now.toLocaleDateString('en-US', { weekday: 'short' }).toLowerCase();
+
+      let exactIndex = -1;
+      let weekdayIndex = -1;
+
+      days.forEach((d, idx) => {
+        const dDate = String(d.date || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const dDay = String(d.day || '').trim().toLowerCase().slice(0, 3);
+        if (exactIndex === -1 && dDate && dDate === todayMonthDay) exactIndex = idx;
+        if (weekdayIndex === -1 && dDay && dDay === todayWeekday) weekdayIndex = idx;
+      });
+
+      return { days, exactIndex, weekdayIndex };
     }
 
     /* =========================================================================
@@ -1738,6 +2253,38 @@
           };
         }
 
+        if (Array.isArray(data.rewards)) {
+          appData.rewards = data.rewards.map(rw => ({
+            id: String(rw.id),
+            title: String(rw.title || ''),
+            emoji: String(rw.emoji || '🎁'),
+            cost: toNum(rw.cost, 5),
+            note: String(rw.note || '')
+          }));
+        }
+
+        if (Array.isArray(data.redemptions)) {
+          appData.redemptions = data.redemptions.map(rd => ({
+            id: String(rd.id || ''),
+            memberId: String(rd.memberId || ''),
+            memberName: String(rd.memberName || ''),
+            rewardTitle: String(rd.rewardTitle || ''),
+            emoji: String(rd.emoji || '🎁'),
+            cost: toNum(rd.cost, 0),
+            redeemedAt: rd.redeemedAt || new Date().toISOString()
+          }));
+        }
+
+        if (Array.isArray(data.countdowns)) {
+          appData.countdowns = data.countdowns.map(cd => ({
+            id: String(cd.id),
+            title: String(cd.title || ''),
+            date: String(cd.date || '').slice(0, 10),
+            emoji: String(cd.emoji || '🎉'),
+            color: String(cd.color || '#3B82F6')
+          }));
+        }
+
         ui.syncState = 'connected';
         ui.lastSynced = data.syncedAt || new Date().toISOString();
         saveCachedData();
@@ -1787,6 +2334,7 @@
     }
 
     function manualSync() {
+      fetchWeather(false);
       if (!isLiveMode()) {
         switchTab('settings');
         showToast('Enter your Google Apps Script URL & PIN in Settings');
@@ -1795,11 +2343,229 @@
       fetchLiveData(true);
     }
 
+    /* =========================================================================
+       4B. LIVE LOCAL WEATHER ENGINE (Open-Meteo, No API Key)
+       ========================================================================= */
+    function getWmoInfo(code, isDay = 1) {
+      const c = Number(code);
+      if (c === 0) return { emoji: isDay ? '☀️' : '🌙', label: isDay ? 'Clear' : 'Clear Night' };
+      if (c >= 1 && c <= 3) return { emoji: isDay ? '⛅' : '☁️', label: c === 3 ? 'Overcast' : 'Partly Cloudy' };
+      if (c === 45 || c === 48) return { emoji: '🌫️', label: 'Foggy' };
+      if (c >= 51 && c <= 57) return { emoji: '🌦️', label: 'Drizzle' };
+      if (c >= 61 && c <= 67) return { emoji: '🌧️', label: 'Rain' };
+      if (c >= 71 && c <= 77) return { emoji: '❄️', label: 'Snow' };
+      if (c >= 80 && c <= 82) return { emoji: '🌧️', label: 'Rain Showers' };
+      if (c >= 95 && c <= 99) return { emoji: '⛈️', label: 'Thunderstorm' };
+      return { emoji: isDay ? '🌤️' : '🌙', label: 'Fair' };
+    }
+
+    function loadCachedWeather() {
+      try {
+        const raw = localStorage.getItem(WEATHER_CACHE_KEY);
+        if (raw) {
+          ui.weatherData = JSON.parse(raw);
+          renderWeatherPill();
+        }
+      } catch (e) {}
+    }
+
+    async function fetchWeather(showFeedback = false) {
+      const w = prefs.weather || { city: 'Tucson, AZ', lat: 32.2226, lon: -110.9747, unit: 'fahrenheit' };
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=${w.unit}&wind_speed_unit=mph&timezone=auto&forecast_days=5`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Weather unavailable');
+        const data = await res.json();
+        ui.weatherData = { ...data, fetchedAt: new Date().toISOString(), city: w.city, unit: w.unit };
+        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(ui.weatherData));
+        renderWeatherPill();
+        if (showFeedback) showToast(`Weather updated for ${w.city}`);
+      } catch (e) {
+        if (showFeedback) showToast('Could not refresh weather', true);
+      }
+    }
+
+    function renderWeatherPill() {
+      const pill = document.getElementById('weatherPill');
+      const nightW = document.getElementById('nightWeather');
+      if (!pill) return;
+
+      const wd = ui.weatherData;
+      if (!wd || !wd.current) {
+        pill.innerHTML = `<span>🌤️</span><span>Weather</span>`;
+        if (nightW) nightW.textContent = '';
+        return;
+      }
+
+      const info = getWmoInfo(wd.current.weather_code, wd.current.is_day);
+      const temp = Math.round(wd.current.temperature_2m);
+      const hi = wd.daily && wd.daily.temperature_2m_max ? Math.round(wd.daily.temperature_2m_max[0]) : '--';
+      const lo = wd.daily && wd.daily.temperature_2m_min ? Math.round(wd.daily.temperature_2m_min[0]) : '--';
+      const unitSym = (wd.unit || prefs.weather.unit) === 'celsius' ? '°C' : '°';
+
+      pill.innerHTML = `
+        <span>${info.emoji}</span>
+        <span>${temp}${unitSym}</span>
+        <span class="weather-pill-hl">· H ${hi}° / L ${lo}°</span>
+      `;
+      if (nightW) {
+        nightW.textContent = `${info.emoji} ${temp}${unitSym} · ${info.label}`;
+      }
+      if (ui.tab === 'dashboard') {
+        renderDashboard();
+      }
+    }
+
+    function selectWeatherCity(city, lat, lon) {
+      prefs.weather = { ...prefs.weather, city, lat, lon };
+      savePrefs();
+      renderSettings();
+      fetchWeather(true);
+    }
+
+    function setWeatherUnit(unit) {
+      prefs.weather = { ...prefs.weather, unit };
+      savePrefs();
+      renderSettings();
+      fetchWeather(true);
+    }
+
+    function openWeatherModal() {
+      const wd = ui.weatherData;
+      const city = (prefs.weather && prefs.weather.city) || 'Tucson, AZ';
+      if (!wd || !wd.current) {
+        showModal(`
+          <div class="modal-header">
+            <h3 class="modal-title">Weather · ${esc(city)}</h3>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);margin:0 0 18px;">Weather data is still loading or unavailable right now.</p>
+          <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeModal(); switchTab('settings');">Change City</button>
+            <button class="btn-primary" onclick="fetchWeather(true); closeModal();">Refresh</button>
+          </div>
+        `);
+        return;
+      }
+
+      const info = getWmoInfo(wd.current.weather_code, wd.current.is_day);
+      const unitSym = (wd.unit || prefs.weather.unit) === 'celsius' ? '°C' : '°F';
+      const temp = Math.round(wd.current.temperature_2m);
+      const feels = Math.round(wd.current.apparent_temperature);
+      const humidity = Math.round(wd.current.relative_humidity_2m || 0);
+      const wind = Math.round(wd.current.wind_speed_10m || 0);
+
+      const dailyHtml = (wd.daily && Array.isArray(wd.daily.time)) ? wd.daily.time.map((dateStr, i) => {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const dayLabel = i === 0 ? 'Today' : dt.toLocaleDateString([], { weekday: 'short' });
+        const dInfo = getWmoInfo(wd.daily.weather_code[i], 1);
+        const hi = Math.round(wd.daily.temperature_2m_max[i]);
+        const lo = Math.round(wd.daily.temperature_2m_min[i]);
+        const precip = wd.daily.precipitation_probability_max ? (wd.daily.precipitation_probability_max[i] || 0) : 0;
+
+        return `
+          <div class="forecast-day">
+            <div class="forecast-day-name">${dayLabel}</div>
+            <div class="forecast-day-icon">${dInfo.emoji}</div>
+            <div class="forecast-day-hl">${hi}° <span style="color:var(--text-muted);font-weight:600;">${lo}°</span></div>
+            <div class="forecast-day-precip">💧 ${precip}%</div>
+          </div>
+        `;
+      }).join('') : '';
+
+      showModal(`
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">${esc(city)} Weather</h3>
+            <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-top:2px;">5-Day Forecast · Open-Meteo</div>
+          </div>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="forecast-current">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span style="font-size:48px;line-height:1;">${info.emoji}</span>
+            <div>
+              <div class="forecast-temp-big">${temp}${unitSym}</div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-muted);margin-top:2px;">${info.label}</div>
+            </div>
+          </div>
+          <div style="text-align:right;font-size:13px;font-weight:600;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">
+            <div>Feels like <strong style="color:var(--text);">${feels}${unitSym}</strong></div>
+            <div>Humidity <strong style="color:var(--text);">${humidity}%</strong></div>
+            <div>Wind <strong style="color:var(--text);">${wind} mph</strong></div>
+          </div>
+        </div>
+
+        <div class="forecast-grid">${dailyHtml}</div>
+
+        <div class="modal-actions" style="justify-content:space-between;">
+          <button class="btn-secondary" onclick="closeModal(); switchTab('settings');">Change City</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-secondary" onclick="fetchWeather(true); closeModal();">Refresh</button>
+            <button class="btn-primary" onclick="closeModal()">Done</button>
+          </div>
+        </div>
+      `);
+    }
+
+    async function searchWeatherCity() {
+      const input = document.getElementById('weatherCitySearch');
+      const resultsBox = document.getElementById('weatherCityResults');
+      if (!input || !resultsBox) return;
+
+      const query = input.value.trim();
+      if (query.length < 2) {
+        showToast('Enter at least 2 characters to search', true);
+        return;
+      }
+
+      resultsBox.innerHTML = `<div style="font-size:13px;color:var(--text-muted);padding:6px 2px;">Searching "${esc(query)}"...</div>`;
+      try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=en&format=json`);
+        if (!res.ok) throw new Error('City search unavailable');
+        const data = await res.json();
+        const matches = Array.isArray(data.results) ? data.results : [];
+        ui.citySearchResults = matches;
+
+        if (!matches.length) {
+          resultsBox.innerHTML = `<div style="font-size:13px;color:var(--text-muted);padding:6px 2px;">No matching cities found.</div>`;
+          return;
+        }
+
+        resultsBox.innerHTML = matches.map((m, idx) => {
+          const region = [m.admin1, m.country_code].filter(Boolean).join(', ');
+          const label = region ? `${m.name}, ${region}` : m.name;
+          return `
+            <button type="button" class="city-result-btn" onclick="pickSearchedCity(${idx})">
+              <span>${esc(label)}</span>
+              <span style="font-size:12px;color:var(--accent);">Select</span>
+            </button>
+          `;
+        }).join('');
+      } catch (e) {
+        resultsBox.innerHTML = `<div style="font-size:13px;color:var(--danger);padding:6px 2px;">Could not search cities right now.</div>`;
+      }
+    }
+
+    function pickSearchedCity(idx) {
+      const m = (ui.citySearchResults || [])[idx];
+      if (!m) return;
+      const label = m.admin1 ? `${m.name}, ${m.admin1}` : m.name;
+      selectWeatherCity(label, m.latitude, m.longitude);
+    }
+
     function startAutoRefresh() {
       if (ui.refreshTimer) clearInterval(ui.refreshTimer);
       ui.refreshTimer = setInterval(() => {
         if (isLiveMode()) fetchLiveData(false);
       }, 10 * 60 * 1000);
+
+      if (ui.weatherTimer) clearInterval(ui.weatherTimer);
+      ui.weatherTimer = setInterval(() => {
+        fetchWeather(false);
+      }, 30 * 60 * 1000);
     }
 
     /* =========================================================================
@@ -1831,9 +2597,11 @@
       });
 
       const titles = {
+        dashboard: 'Dashboard',
         calendar: 'Calendar',
         routines: 'Daily Routines',
         chores: 'Chores',
+        rewards: 'Star Rewards Store',
         mealplan: 'Weekly Meal Plan',
         lists: 'Lists',
         settings: 'Settings'
@@ -1843,37 +2611,288 @@
     }
 
     function renderActiveView() {
-      if (ui.tab === 'calendar') renderCalendar();
+      if (ui.tab === 'dashboard') renderDashboard();
+      else if (ui.tab === 'calendar') renderCalendar();
       else if (ui.tab === 'routines') renderRoutines();
       else if (ui.tab === 'chores') renderChores();
+      else if (ui.tab === 'rewards') renderRewards();
       else if (ui.tab === 'mealplan') renderMealPlan();
       else if (ui.tab === 'lists') renderLists();
       else if (ui.tab === 'settings') renderSettings();
     }
 
     /* =========================================================================
-       6. MEAL PLAN DATE MATCHING
+       6B. VIEW 0: DASHBOARD (Today's Events, Weather, Meal, Countdowns & Snapshot)
        ========================================================================= */
-    function getMealDayMatches() {
-      const days = (appData.mealPlan && Array.isArray(appData.mealPlan.days)) ? appData.mealPlan.days : [];
+    function getGreetingText() {
+      const h = new Date().getHours();
+      if (h < 12) return 'Good Morning';
+      if (h < 17) return 'Good Afternoon';
+      return 'Good Evening';
+    }
+
+    function renderDashboard() {
+      const container = document.getElementById('view-dashboard');
+      if (!container) return;
+
       const now = new Date();
-      const todayMonth = now.toLocaleDateString('en-US', { month: 'short' }).toLowerCase();
-      const todayDateNum = now.getDate();
-      const todayWeekday = now.toLocaleDateString('en-US', { weekday: 'short' }).toLowerCase();
-      const isoToday = toLocalDateKey(now);
+      const todayKey = toLocalDateKey(now);
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const tomorrowKey = toLocalDateKey(tomorrow);
 
-      let exactIndex = -1;
-      let weekdayIndex = -1;
+      // 1. Today's & Tomorrow's Events
+      const todayEvents = appData.events
+        .filter(ev => toLocalDateKey(new Date(ev.start)) === todayKey)
+        .sort((a, b) => (a.allDay ? -1 : b.allDay ? 1 : new Date(a.start) - new Date(b.start)));
 
-      days.forEach((d, idx) => {
-        const rawDate = (d.date || '').toLowerCase().trim();
-        const rawDay = (d.day || '').toLowerCase().trim();
-        const monthDayRegex = new RegExp(`\\b${todayMonth}[a-z]*\\s+0?${todayDateNum}\\b`, 'i');
-        if (monthDayRegex.test(rawDate) || rawDate === isoToday) exactIndex = idx;
-        if (rawDay.startsWith(todayWeekday)) weekdayIndex = idx;
-      });
+      const tomorrowEvents = appData.events
+        .filter(ev => toLocalDateKey(new Date(ev.start)) === tomorrowKey)
+        .sort((a, b) => (a.allDay ? -1 : b.allDay ? 1 : new Date(a.start) - new Date(b.start)));
 
-      return { days, exactIndex, weekdayIndex };
+      const todayEventsHtml = todayEvents.length
+        ? todayEvents.map(ev => `
+            <button class="event-card" style="border-left-color:${ev.color};padding:11px 13px;" onclick="openEventDetail('${esc(ev.id)}')">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="event-time" style="color:${ev.color};">${formatEventTime(ev)}</span>
+                <span style="font-size:11px;font-weight:700;color:var(--text-muted);">${esc(ev.calendarLabel)}</span>
+              </div>
+              <div class="event-title" style="font-size:calc(14px * var(--text-scale));">${esc(ev.title)}</div>
+              ${ev.location ? `<div style="font-size:12px;color:var(--text-muted);">📍 ${esc(ev.location)}</div>` : ''}
+            </button>
+          `).join('')
+        : `<div class="event-empty" style="padding:20px 0;">Clear schedule today! Enjoy the day.</div>`;
+
+      const tomorrowHtml = tomorrowEvents.length
+        ? `
+          <div class="dash-tomorrow-box">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">
+              Tomorrow (${tomorrow.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })})
+            </div>
+            ${tomorrowEvents.slice(0, 3).map(ev => `
+              <button style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px;border-radius:10px;background:var(--bg);text-align:left;width:100%;" onclick="openEventDetail('${esc(ev.id)}')">
+                <span style="display:flex;align-items:center;gap:8px;min-width:0;">
+                  <span style="width:8px;height:8px;border-radius:50%;background:${ev.color};flex-shrink:0;"></span>
+                  <span style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(ev.title)}</span>
+                </span>
+                <span style="font-size:12px;font-weight:700;color:var(--text-muted);white-space:nowrap;">${formatEventTime(ev)}</span>
+              </button>
+            `).join('')}
+          </div>
+        `
+        : '';
+
+      // 2. Today's Meal Plan
+      const { days, exactIndex, weekdayIndex } = getMealDayMatches();
+      const tonightIdx = exactIndex >= 0 ? exactIndex : (weekdayIndex >= 0 ? weekdayIndex : 0);
+      const meal = days[tonightIdx];
+
+      let mealHtml = `<div class="event-empty" style="padding:18px 0;">No meal plan synced yet.</div>`;
+      if (meal) {
+        const { headline, full } = splitDinnerHeadline(meal.dinner);
+        mealHtml = `
+          <button class="dash-meal-box" onclick="openMealDetailModal(${tonightIdx})">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--dinner-text);">
+                Tonight's Dinner · ${esc(meal.day)} ${esc(meal.date)}
+              </span>
+              ${meal.appliance ? `<span class="meal-appliance-pill" style="font-size:11px;padding:3px 9px;">⏱️ ${esc(meal.appliance)}</span>` : ''}
+            </div>
+            <div style="font-size:calc(18px * var(--text-scale));font-weight:800;color:var(--text);line-height:1.25;">${esc(headline)}</div>
+            ${full ? `<div style="font-size:calc(13px * var(--text-scale));color:var(--text-muted);line-height:1.4;">${esc(full)}</div>` : ''}
+          </button>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:8px;">
+            ${meal.daughter ? `
+              <div class="prep-block" style="border-left-color:#F59E0B;cursor:pointer;" onclick="openMealDetailModal(${tonightIdx})">
+                <div class="prep-block-label" style="color:#F59E0B;">Daughter Fuel</div>
+                <div class="prep-block-text" style="font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(meal.daughter)}</div>
+              </div>
+            ` : ''}
+            ${meal.wife ? `
+              <div class="prep-block" style="border-left-color:#EC4899;cursor:pointer;" onclick="openMealDetailModal(${tonightIdx})">
+                <div class="prep-block-label" style="color:#EC4899;">Lauren (B/L)</div>
+                <div class="prep-block-text" style="font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(meal.wife)}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // 3. Weather Card
+      const wd = ui.weatherData;
+      const city = (prefs.weather && prefs.weather.city) || 'Tucson, AZ';
+      let weatherBodyHtml = `<div class="event-empty" style="padding:16px 0;">Loading local weather for ${esc(city)}...</div>`;
+      if (wd && wd.current) {
+        const info = getWmoInfo(wd.current.weather_code, wd.current.is_day);
+        const unitSym = (wd.unit || prefs.weather.unit) === 'celsius' ? '°C' : '°F';
+        const temp = Math.round(wd.current.temperature_2m);
+        const feels = Math.round(wd.current.apparent_temperature);
+        const hi = wd.daily && wd.daily.temperature_2m_max ? Math.round(wd.daily.temperature_2m_max[0]) : '--';
+        const lo = wd.daily && wd.daily.temperature_2m_min ? Math.round(wd.daily.temperature_2m_min[0]) : '--';
+        const rainToday = wd.daily && wd.daily.precipitation_probability_max ? (wd.daily.precipitation_probability_max[0] || 0) : 0;
+
+        const miniDays = (wd.daily && Array.isArray(wd.daily.time)) ? wd.daily.time.map((dateStr, i) => {
+          const [y, m, d] = dateStr.split('-').map(Number);
+          const dt = new Date(y, m - 1, d);
+          const lbl = i === 0 ? 'Today' : dt.toLocaleDateString([], { weekday: 'short' });
+          const dInfo = getWmoInfo(wd.daily.weather_code[i], 1);
+          return `
+            <div class="dash-mini-day">
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);">${lbl}</div>
+              <div style="font-size:20px;line-height:1;">${dInfo.emoji}</div>
+              <div style="font-size:11px;font-weight:800;">${Math.round(wd.daily.temperature_2m_max[i])}° <span style="color:var(--text-muted);">${Math.round(wd.daily.temperature_2m_min[i])}°</span></div>
+            </div>
+          `;
+        }).join('') : '';
+
+        weatherBodyHtml = `
+          <div class="dash-weather-top" onclick="openWeatherModal()">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:42px;line-height:1;">${info.emoji}</span>
+              <div>
+                <div class="dash-weather-temp">${temp}${unitSym}</div>
+                <div style="font-size:13px;font-weight:700;color:var(--text-muted);">${info.label} · Feels ${feels}°</div>
+              </div>
+            </div>
+            <div style="text-align:right;font-size:12px;font-weight:700;color:var(--text-muted);display:flex;flex-direction:column;gap:3px;">
+              <div>H <strong style="color:var(--text);">${hi}°</strong> / L <strong style="color:var(--text);">${lo}°</strong></div>
+              <div>💧 Rain: <strong style="color:var(--text);">${rainToday}%</strong></div>
+            </div>
+          </div>
+          ${miniDays ? `<div class="dash-mini-forecast" onclick="openWeatherModal()" style="cursor:pointer;">${miniDays}</div>` : ''}
+        `;
+      }
+
+      // 4. Kids' Active Routine Snapshot (Interactive Quick-Check!)
+      const activePeriod = isMorningAutoWindow() ? 'Morning' : 'Night';
+      const periodIcon = activePeriod === 'Morning' ? '☀️' : '🌙';
+      const routineKids = appData.members.filter(m => m.active && m.showInRoutines);
+
+      let routineBodyHtml = `<div class="event-empty" style="padding:12px 0;">No routine steps configured.</div>`;
+      if (routineKids.length) {
+        routineBodyHtml = routineKids.map(kid => {
+          const steps = appData.routines
+            .filter(r => r.memberId === kid.id && normalizeRoutinePeriod(r) === activePeriod)
+            .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+          const done = steps.filter(s => s.done).length;
+          const pct = steps.length ? Math.round((done / steps.length) * 100) : 0;
+
+          const chips = steps.map(s => `
+            <button class="dash-routine-chip ${s.done ? 'done' : ''}" onclick="toggleRoutine('${esc(s.id)}', event)">
+              <span>${esc(s.emoji || '✨')}</span>
+              <span>${esc(s.title)}</span>
+            </button>
+          `).join('');
+
+          return `
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;">
+                <span style="color:${kid.color};">${esc(kid.name)}</span>
+                <span style="color:${pct === 100 && steps.length ? 'var(--success)' : 'var(--text-muted)'};">${done} / ${steps.length} ${pct === 100 && steps.length ? '🎉' : ''}</span>
+              </div>
+              <div class="routine-progress-bar">
+                <div class="routine-progress-fill" style="width:${pct}%;background:${pct === 100 ? 'var(--success)' : kid.color};"></div>
+              </div>
+              <div class="dash-routine-chips">${chips || '<span style="font-size:12px;color:var(--text-muted);">No steps yet</span>'}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 5. Chores, Stars & Lists Snapshot
+      const activeMembers = appData.members.filter(m => m.active);
+      const memberTilesHtml = activeMembers.map(m => {
+        const mChores = appData.chores.filter(c => c.memberId === m.id);
+        const mDone = mChores.filter(c => c.done).length;
+        const mPct = mChores.length ? Math.round((mDone / mChores.length) * 100) : 0;
+        return `
+          <button class="dash-member-tile" onclick="openRewardsForMember('${esc(m.id)}')">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <span style="font-size:14px;font-weight:800;color:${m.color};">${esc(m.name)}</span>
+              <span style="font-size:12px;font-weight:800;color:var(--warning);">⭐ ${m.stars}</span>
+            </div>
+            <div class="routine-progress-bar" style="height:6px;">
+              <div class="routine-progress-fill" style="width:${mPct}%;background:${m.color};"></div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);">${mDone}/${mChores.length} chores done</div>
+          </button>
+        `;
+      }).join('');
+
+      const groceriesRemaining = appData.lists.filter(i => i.listName === 'Groceries' && !i.done).length;
+      const todosRemaining = appData.lists.filter(i => i.listName !== 'Groceries' && !i.done).length;
+
+      container.innerHTML = `
+        <div class="dash-scroll">
+          <!-- Greeting & Event Countdowns Strip -->
+          <div class="dash-hero">
+            <div>
+              <div class="dash-greeting">${getGreetingText()}!</div>
+              <div class="dash-sub">${todayEvents.length} event${todayEvents.length === 1 ? '' : 's'} today · ${groceriesRemaining} on groceries · ${todosRemaining} to-do${todosRemaining === 1 ? '' : 's'}</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-secondary" style="min-height:38px;" onclick="switchTab('lists')">🛒 Lists (${groceriesRemaining + todosRemaining})</button>
+              <button class="btn-primary" style="min-height:38px;" onclick="openAddEventModal()">+ Add Event</button>
+            </div>
+          </div>
+
+          ${renderCountdownStripHtml()}
+
+          <!-- 2-Column Easy-to-Read Bento Layout -->
+          <div class="dash-grid">
+            <!-- Left Column: Today's Schedule + Today's Meal -->
+            <div class="dash-col">
+              <div class="dash-card">
+                <div class="dash-card-head">
+                  <h2 class="dash-card-title">📅 Today's Events</h2>
+                  <button class="dash-link-btn" onclick="switchTab('calendar')">Full Calendar →</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  ${todayEventsHtml}
+                </div>
+                ${tomorrowHtml}
+              </div>
+
+              <div class="dash-card">
+                <div class="dash-card-head">
+                  <h2 class="dash-card-title">🍽️ Today's Meal Plan</h2>
+                  <button class="dash-link-btn" onclick="switchTab('mealplan')">Full Week →</button>
+                </div>
+                ${mealHtml}
+              </div>
+            </div>
+
+            <!-- Right Column: Weather + Kids' Routine + Chores & Stars -->
+            <div class="dash-col">
+              <div class="dash-card">
+                <div class="dash-card-head">
+                  <h2 class="dash-card-title">🌤️ Weather · ${esc(city)}</h2>
+                  <button class="dash-link-btn" onclick="openWeatherModal()">5-Day Details</button>
+                </div>
+                ${weatherBodyHtml}
+              </div>
+
+              <div class="dash-card">
+                <div class="dash-card-head">
+                  <h2 class="dash-card-title">${periodIcon} ${activePeriod} Routine</h2>
+                  <button class="dash-link-btn" onclick="switchTab('routines')">All Routines →</button>
+                </div>
+                ${routineBodyHtml}
+              </div>
+
+              <div class="dash-card">
+                <div class="dash-card-head">
+                  <h2 class="dash-card-title">⭐ Chores &amp; Star Balances</h2>
+                  <div style="display:flex;gap:6px;">
+                    <button class="dash-link-btn" onclick="switchTab('chores')">Chores</button>
+                    <button class="dash-link-btn" onclick="switchTab('rewards')">Store →</button>
+                  </div>
+                </div>
+                <div class="dash-member-row">${memberTilesHtml}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     /* =========================================================================
@@ -1888,6 +2907,7 @@
     function shiftCal(dir) {
       const d = new Date(ui.calAnchor);
       if (ui.calMode === 'week') d.setDate(d.getDate() + dir * 7);
+      else if (ui.calMode === 'day') d.setDate(d.getDate() + dir);
       else d.setMonth(d.getMonth() + dir);
       ui.calAnchor = d;
       renderCalendar();
@@ -1899,6 +2919,165 @@
 
     function formatEventTime(ev) {
       return ev.allDay ? 'All Day' : formatClockTime(new Date(ev.start));
+    }
+
+    /* ---------- EVENT COUNTDOWNS HELPERS ---------- */
+    function getCountdownDiffDays(dateStr) {
+      const parts = String(dateStr || '').split('-').map(Number);
+      if (parts.length !== 3) return 0;
+      const target = new Date(parts[0], parts[1] - 1, parts[2]);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target - today) / 86400000);
+    }
+
+    function formatCountdownBadge(diff) {
+      if (diff === 0) return 'Today!';
+      if (diff === 1) return 'Tomorrow!';
+      if (diff > 1) return `In ${diff} days`;
+      return `${Math.abs(diff)}d ago`;
+    }
+
+    function renderCountdownStripHtml() {
+      const list = Array.isArray(appData.countdowns) ? [...appData.countdowns] : [];
+      list.sort((a, b) => {
+        const da = getCountdownDiffDays(a.date);
+        const db = getCountdownDiffDays(b.date);
+        if (da >= 0 && db < 0) return -1;
+        if (da < 0 && db >= 0) return 1;
+        return da - db;
+      });
+
+      const pills = list.map(cd => {
+        const diff = getCountdownDiffDays(cd.date);
+        return `
+          <button class="countdown-pill ${diff < 0 ? 'past' : ''}" style="border-left-color:${esc(cd.color || '#3B82F6')};" onclick="openCountdownDetail('${esc(cd.id)}')">
+            <span>${esc(cd.emoji || '🎉')}</span>
+            <span>${esc(cd.title)}</span>
+            <span class="countdown-days">${formatCountdownBadge(diff)}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="countdown-strip">
+          ${pills}
+          <button class="countdown-add-btn" onclick="openAddCountdownModal()">+ Countdown</button>
+        </div>
+      `;
+    }
+
+    function openAddCountdownModal() {
+      const defaultDate = toLocalDateKey(new Date(Date.now() + 7 * 86400000));
+      const emojiBtns = COUNTDOWN_EMOJIS.map((em, i) => `
+        <button type="button" class="emoji-opt ${i === 0 ? 'selected' : ''}" onclick="pickCountdownEmoji('${em}', this)">${em}</button>
+      `).join('');
+      const swatches = MEMBER_COLORS.map((hex, i) => `
+        <button type="button" class="swatch-opt ${i === 0 ? 'selected' : ''}" style="background:${hex};" onclick="pickCountdownColor('${hex}', this)"></button>
+      `).join('');
+
+      showModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">Add Event Countdown</h3>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitAddCountdown(event)">
+          <input type="hidden" id="cdEmoji" value="${COUNTDOWN_EMOJIS[0]}" />
+          <input type="hidden" id="cdColor" value="${MEMBER_COLORS[0]}" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Event Name</label>
+              <input id="cdTitle" class="form-input" type="text" required placeholder="e.g., Disney Trip, Birthday" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Date</label>
+              <input id="cdDate" class="form-input" type="date" required value="${defaultDate}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Emoji</label>
+            <div class="emoji-grid">${emojiBtns}</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Accent Color</label>
+            <div class="swatch-grid">${swatches}</div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn-primary">Save Countdown</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function pickCountdownEmoji(em, btn) {
+      document.getElementById('cdEmoji').value = em;
+      document.querySelectorAll('.emoji-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function pickCountdownColor(hex, btn) {
+      document.getElementById('cdColor').value = hex;
+      document.querySelectorAll('.swatch-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    async function submitAddCountdown(e) {
+      e.preventDefault();
+      const cd = {
+        id: 'cd' + Date.now(),
+        title: document.getElementById('cdTitle').value.trim(),
+        date: document.getElementById('cdDate').value,
+        emoji: document.getElementById('cdEmoji').value || '🎉',
+        color: document.getElementById('cdColor').value || '#3B82F6'
+      };
+      if (!Array.isArray(appData.countdowns)) appData.countdowns = [];
+      const prev = [...appData.countdowns];
+      appData.countdowns.push(cd);
+      closeModal();
+      renderActiveView();
+      showToast('Countdown added');
+
+      await postMutation(
+        { action: 'addCountdown', countdown: cd },
+        () => { appData.countdowns = prev; }
+      );
+    }
+
+    function openCountdownDetail(id) {
+      const cd = (appData.countdowns || []).find(c => c.id === id);
+      if (!cd) return;
+      const diff = getCountdownDiffDays(cd.date);
+      const [y, m, d] = cd.date.split('-').map(Number);
+      const niceDate = new Date(y, m - 1, d).toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+      showModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">${esc(cd.emoji)} ${esc(cd.title)}</h3>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div style="background:var(--bg);border-radius:16px;padding:18px;text-align:center;margin-bottom:14px;">
+          <div style="font-size:32px;font-weight:800;color:${esc(cd.color || 'var(--accent)')};">${formatCountdownBadge(diff)}</div>
+          <div style="font-size:14px;font-weight:600;color:var(--text-muted);margin-top:4px;">${niceDate}</div>
+        </div>
+        <div class="modal-actions" style="justify-content:space-between;">
+          <button class="btn-danger" onclick="deleteCountdown('${esc(cd.id)}')">Delete Countdown</button>
+          <button class="btn-primary" onclick="closeModal()">Done</button>
+        </div>
+      `);
+    }
+
+    async function deleteCountdown(countdownId) {
+      const prev = [...(appData.countdowns || [])];
+      appData.countdowns = prev.filter(c => c.id !== countdownId);
+      closeModal();
+      renderActiveView();
+      showToast('Countdown deleted');
+
+      await postMutation(
+        { action: 'deleteCountdown', countdownId },
+        () => { appData.countdowns = prev; }
+      );
     }
 
     function renderCalendar() {
@@ -1914,20 +3093,11 @@
         rangeLabel = start.getMonth() === end.getMonth()
           ? `${start.toLocaleDateString([], { month: 'long' })} ${start.getDate()}–${end.getDate()}, ${start.getFullYear()}`
           : `${start.toLocaleDateString([], { month: 'short' })} ${start.getDate()} – ${end.toLocaleDateString([], { month: 'short' })} ${end.getDate()}`;
+      } else if (ui.calMode === 'day') {
+        rangeLabel = ui.calAnchor.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
       } else {
         rangeLabel = ui.calAnchor.toLocaleDateString([], { month: 'long', year: 'numeric' });
       }
-
-      // Tonight's Dinner Pill
-      const { days, exactIndex, weekdayIndex } = getMealDayMatches();
-      const tonightIdx = exactIndex >= 0 ? exactIndex : (weekdayIndex >= 0 ? weekdayIndex : 0);
-      const tonightMeal = days[tonightIdx];
-      const dinnerPillHtml = tonightMeal && tonightMeal.dinner ? `
-        <button class="dinner-pill" onclick="openMealDetailModal(${tonightIdx})">
-          <span>🍽️</span>
-          <span class="dinner-pill-text">Tonight's Dinner: ${esc(splitDinnerHeadline(tonightMeal.dinner).headline)}</span>
-        </button>
-      ` : '';
 
       const pillsHtml = `
         <button class="filter-pill ${ui.calFilter === 'all' ? 'active' : ''}" onclick="setCalFilter('all')">All</button>
@@ -1942,20 +3112,19 @@
         }).join('')}
       `;
 
+      // Clean, single-focus Calendar toolbar for maximum Week & Month visibility
       const toolbarHtml = `
         <div class="toolbar">
           <div class="toolbar-group">
-            <div class="segmented">
-              <button class="seg-btn" onclick="shiftCal(-1)" aria-label="Previous">‹</button>
-              <button class="seg-btn" onclick="goCalToday()">Today</button>
-              <button class="seg-btn" onclick="shiftCal(1)" aria-label="Next">›</button>
-            </div>
-            <span class="cal-range-label">${rangeLabel}</span>
-            ${dinnerPillHtml}
+            <button class="btn-secondary" style="min-width:40px;padding:0;" onclick="shiftCal(-1)" aria-label="Previous">‹</button>
+            <button class="btn-secondary" onclick="goCalToday()">Today</button>
+            <button class="btn-secondary" style="min-width:40px;padding:0;" onclick="shiftCal(1)" aria-label="Next">›</button>
+            <span class="cal-range-label" style="margin-left:4px;">${esc(rangeLabel)}</span>
           </div>
           <div class="toolbar-group">
             ${pillsHtml}
             <div class="segmented">
+              <button class="seg-btn ${ui.calMode === 'day' ? 'active' : ''}" onclick="setCalMode('day')">Day</button>
               <button class="seg-btn ${ui.calMode === 'week' ? 'active' : ''}" onclick="setCalMode('week')">Week</button>
               <button class="seg-btn ${ui.calMode === 'month' ? 'active' : ''}" onclick="setCalMode('month')">Month</button>
             </div>
@@ -1967,7 +3136,34 @@
       const filteredEvents = appData.events.filter(ev => ui.calFilter === 'all' || ev.calendarId === ui.calFilter);
 
       let gridHtml = '';
-      if (ui.calMode === 'week') {
+      if (ui.calMode === 'day') {
+        const d = ui.calAnchor;
+        const key = toLocalDateKey(d);
+        const isToday = key === todayKey;
+        const dayEvs = filteredEvents
+          .filter(ev => toLocalDateKey(new Date(ev.start)) === key)
+          .sort((a, b) => (a.allDay ? -1 : b.allDay ? 1 : new Date(a.start) - new Date(b.start)));
+
+        const evHtml = dayEvs.length
+          ? dayEvs.map(ev => `
+              <button class="event-card" style="border-left-color:${ev.color};padding:14px 16px;" onclick="openEventDetail('${esc(ev.id)}')">
+                <div class="event-time" style="color:${ev.color};">${formatEventTime(ev)} · ${esc(ev.calendarLabel)}</div>
+                <div class="event-title" style="font-size:calc(16px * var(--text-scale));">${esc(ev.title)}</div>
+                ${ev.location ? `<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">📍 ${esc(ev.location)}</div>` : ''}
+              </button>
+            `).join('')
+          : `<div class="event-empty" style="padding:40px 0;">No events scheduled for this day</div>`;
+
+        gridHtml = `
+          <div class="day-col ${isToday ? 'today' : ''}" style="flex:1;">
+            <div class="day-col-header" onclick="openAddEventModal('${key}')">
+              <span class="day-name">${d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}</span>
+              <span class="day-num">${d.getDate()}</span>
+            </div>
+            <div class="day-events" style="padding:14px;gap:10px;">${evHtml}</div>
+          </div>
+        `;
+      } else if (ui.calMode === 'week') {
         const start = getWeekStart(ui.calAnchor);
         let cols = '';
         for (let i = 0; i < 7; i++) {
@@ -2128,7 +3324,7 @@
       const prevEvents = [...appData.events];
       appData.events.push(newEv);
       closeModal();
-      renderCalendar();
+      renderActiveView();
       showToast('Event added');
 
       const res = await postMutation(
@@ -2170,7 +3366,7 @@
       const prevEvents = [...appData.events];
       appData.events = appData.events.filter(e => e.id !== eventId);
       closeModal();
-      renderCalendar();
+      renderActiveView();
       showToast('Event deleted');
 
       await postMutation(
@@ -2303,7 +3499,7 @@
       const stepPeriod = normalizeRoutinePeriod(step);
       const prevDone = step.done;
       step.done = !step.done;
-      renderRoutines();
+      renderActiveView();
 
       if (step.done) {
         const siblings = appData.routines.filter(r => r.memberId === step.memberId && normalizeRoutinePeriod(r) === stepPeriod);
@@ -2509,7 +3705,7 @@
                   <div class="chore-member-name">${esc(member.name)}</div>
                   <div class="chore-member-sub">${doneCount} of ${allMemberChores.length} complete</div>
                 </div>
-                <div class="star-badge">★ ${member.stars}</div>
+                <button class="star-badge" onclick="openRewardsForMember('${esc(member.id)}')" title="Open Star Rewards Store">★ ${member.stars}</button>
               </div>
               <div class="progress-track">
                 <div class="progress-fill" style="width:${pct}%;"></div>
@@ -2657,6 +3853,289 @@
       await postMutation(
         { action: 'resetChores' },
         () => { appData.chores = prevChores; }
+      );
+    }
+
+    /* =========================================================================
+       9B. VIEW: STAR REWARDS STORE
+       ========================================================================= */
+    function openRewardsForMember(memberId) {
+      ui.selectedShopperId = memberId;
+      switchTab('rewards');
+    }
+
+    function selectShopper(memberId) {
+      ui.selectedShopperId = memberId;
+      renderRewards();
+    }
+
+    function renderRewards() {
+      const container = document.getElementById('view-rewards');
+      const activeMembers = appData.members.filter(m => m.active);
+      if (!activeMembers.length) {
+        container.innerHTML = `<div class="settings-card" style="text-align:center;margin:auto;">No active household members.</div>`;
+        return;
+      }
+
+      if (!ui.selectedShopperId || !activeMembers.some(m => m.id === ui.selectedShopperId)) {
+        const kid = activeMembers.find(m => m.showInRoutines) || activeMembers[0];
+        ui.selectedShopperId = kid.id;
+      }
+      const shopper = activeMembers.find(m => m.id === ui.selectedShopperId) || activeMembers[0];
+
+      const walletHtml = activeMembers.map(m => `
+        <button class="wallet-card ${m.id === shopper.id ? 'selected' : ''}" onclick="selectShopper('${esc(m.id)}')">
+          <div class="profile-avatar" style="background:${m.color};width:40px;height:40px;font-size:16px;">${esc(m.name.charAt(0).toUpperCase())}</div>
+          <div>
+            <div style="font-size:15px;font-weight:800;">${esc(m.name)}</div>
+            <div class="wallet-stars">⭐ ${m.stars}</div>
+          </div>
+        </button>
+      `).join('');
+
+      const toolbarHtml = `
+        <div class="toolbar">
+          <div style="font-size:14px;font-weight:700;color:var(--text-muted);">Shopping as <strong style="color:var(--text);">${esc(shopper.name)}</strong> (⭐ ${shopper.stars} available)</div>
+          <div class="toolbar-group">
+            <button class="btn-secondary" onclick="openAdjustStarsModal('${esc(shopper.id)}')">± Adjust Stars</button>
+            <button class="btn-primary" onclick="openAddRewardModal()">+ Add Reward</button>
+          </div>
+        </div>
+        <div class="wallet-bar">${walletHtml}</div>
+      `;
+
+      const rewards = Array.isArray(appData.rewards) ? appData.rewards : [];
+      const cardsHtml = rewards.length
+        ? rewards.map(rw => {
+            const canAfford = shopper.stars >= rw.cost;
+            const need = Math.max(0, rw.cost - shopper.stars);
+            const pct = rw.cost > 0 ? Math.min(100, Math.round((shopper.stars / rw.cost) * 100)) : 100;
+
+            return `
+              <div class="reward-card">
+                <div>
+                  <div class="reward-top">
+                    <span class="reward-emoji">${esc(rw.emoji || '🎁')}</span>
+                    <div style="display:flex;align-items:center;gap:4px;">
+                      <span class="reward-price">⭐ ${rw.cost}</span>
+                      <button class="icon-del-btn" onclick="deleteReward('${esc(rw.id)}')" title="Delete reward">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <h3 class="reward-title" style="margin-top:10px;">${esc(rw.title)}</h3>
+                  ${rw.note ? `<p class="reward-note">${esc(rw.note)}</p>` : ''}
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:${canAfford ? 'var(--success)' : 'var(--text-muted)'};">
+                    <span>${canAfford ? 'Ready to claim!' : `${shopper.stars} / ${rw.cost} stars`}</span>
+                    <span>${pct}%</span>
+                  </div>
+                  <div class="routine-progress-bar">
+                    <div class="routine-progress-fill" style="width:${pct}%;background:${canAfford ? 'var(--success)' : shopper.color};"></div>
+                  </div>
+                  ${canAfford
+                    ? `<button class="btn-primary" style="width:100%;" onclick="openRedeemModal('${esc(rw.id)}')">Redeem for ${esc(shopper.name)}</button>`
+                    : `<button class="reward-btn-disabled" disabled>Need ${need} more ⭐</button>`
+                  }
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="settings-card" style="text-align:center;">No rewards yet. Tap "+ Add Reward" to stock the store!</div>`;
+
+      const redemptions = Array.isArray(appData.redemptions) ? appData.redemptions.slice(0, 10) : [];
+      const historyHtml = redemptions.length
+        ? redemptions.map(rd => {
+            const dt = new Date(rd.redeemedAt);
+            const when = isNaN(dt) ? '' : dt.toLocaleDateString([], { month: 'short', day: 'numeric' });
+            return `
+              <div class="redemption-row">
+                <div><strong>${esc(rd.memberName)}</strong> claimed ${esc(rd.emoji || '🎁')} <strong>${esc(rd.rewardTitle)}</strong></div>
+                <div style="color:var(--text-muted);font-weight:700;white-space:nowrap;">-${rd.cost} ⭐ · ${when}</div>
+              </div>
+            `;
+          }).join('')
+        : `<div style="font-size:13px;color:var(--text-muted);padding:6px 0;">No rewards claimed yet. Complete chores to earn stars!</div>`;
+
+      container.innerHTML = toolbarHtml + `
+        <div class="rewards-scroll">
+          <div class="rewards-grid">${cardsHtml}</div>
+          <div class="redemption-card">
+            <h3 style="font-size:15px;font-weight:800;margin:0 0 8px;">Recent Redemptions</h3>
+            ${historyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function openRedeemModal(rewardId) {
+      const rw = (appData.rewards || []).find(r => r.id === rewardId);
+      const shopper = appData.members.find(m => m.id === ui.selectedShopperId);
+      if (!rw || !shopper) return;
+
+      showModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">Claim Reward?</h3>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div style="text-align:center;padding:10px 0 16px;">
+          <div style="font-size:48px;line-height:1;margin-bottom:10px;">${esc(rw.emoji || '🎁')}</div>
+          <div style="font-size:18px;font-weight:800;">Redeem ${esc(rw.title)}</div>
+          <div style="font-size:14px;color:var(--text-muted);margin-top:6px;">
+            Spend <strong>⭐ ${rw.cost}</strong> from <strong>${esc(shopper.name)}'s</strong> balance (remaining: ⭐ ${shopper.stars - rw.cost})
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn-primary" onclick="executeRedeem('${esc(rw.id)}', '${esc(shopper.id)}')">Claim Reward!</button>
+        </div>
+      `);
+    }
+
+    async function executeRedeem(rewardId, memberId) {
+      const rw = (appData.rewards || []).find(r => r.id === rewardId);
+      const member = appData.members.find(m => m.id === memberId);
+      if (!rw || !member || member.stars < rw.cost) return;
+
+      const prevStars = member.stars;
+      const prevRedemptions = [...(appData.redemptions || [])];
+
+      member.stars = Math.max(0, member.stars - rw.cost);
+      const entry = {
+        id: 'rd' + Date.now(),
+        memberId: member.id,
+        memberName: member.name,
+        rewardTitle: rw.title,
+        emoji: rw.emoji || '🎁',
+        cost: rw.cost,
+        redeemedAt: new Date().toISOString()
+      };
+      if (!Array.isArray(appData.redemptions)) appData.redemptions = [];
+      appData.redemptions.unshift(entry);
+
+      closeModal();
+      renderRewards();
+      triggerConfetti(window.innerWidth / 2, window.innerHeight * 0.35, true);
+      showToast(`🎉 ${member.name} redeemed ${rw.title}!`);
+
+      await postMutation(
+        { action: 'redeemReward', memberId: member.id, rewardId: rw.id, cost: rw.cost, redemption: entry },
+        () => {
+          member.stars = prevStars;
+          appData.redemptions = prevRedemptions;
+        }
+      );
+    }
+
+    function openAddRewardModal() {
+      const emojiBtns = REWARD_EMOJIS.map((em, i) => `
+        <button type="button" class="emoji-opt ${i === 0 ? 'selected' : ''}" onclick="pickRewardEmoji('${em}', this)">${em}</button>
+      `).join('');
+
+      showModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">Add Store Reward</h3>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitAddReward(event)">
+          <input type="hidden" id="rwEmoji" value="${REWARD_EMOJIS[0]}" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Reward Title</label>
+              <input id="rwTitle" class="form-input" type="text" required placeholder="e.g., Ice Cream Trip" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Star Cost</label>
+              <input id="rwCost" class="form-input" type="number" min="1" max="500" required value="10" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Short Note (Optional)</label>
+            <input id="rwNote" class="form-input" type="text" placeholder="e.g., Pick your favorite flavor!" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Icon</label>
+            <div class="emoji-grid">${emojiBtns}</div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn-primary">Add Reward</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function pickRewardEmoji(em, btn) {
+      document.getElementById('rwEmoji').value = em;
+      document.querySelectorAll('.emoji-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    async function submitAddReward(e) {
+      e.preventDefault();
+      const reward = {
+        id: 'rw' + Date.now(),
+        title: document.getElementById('rwTitle').value.trim(),
+        emoji: document.getElementById('rwEmoji').value || '🎁',
+        cost: Math.max(1, toNum(document.getElementById('rwCost').value, 10)),
+        note: document.getElementById('rwNote').value.trim()
+      };
+      if (!Array.isArray(appData.rewards)) appData.rewards = [];
+      const prev = [...appData.rewards];
+      appData.rewards.push(reward);
+      closeModal();
+      renderRewards();
+      showToast('Reward added to store');
+
+      await postMutation(
+        { action: 'addReward', reward },
+        () => { appData.rewards = prev; }
+      );
+    }
+
+    async function deleteReward(rewardId) {
+      const prev = [...(appData.rewards || [])];
+      appData.rewards = prev.filter(r => r.id !== rewardId);
+      renderRewards();
+      showToast('Reward removed');
+
+      await postMutation(
+        { action: 'deleteReward', rewardId },
+        () => { appData.rewards = prev; }
+      );
+    }
+
+    function openAdjustStarsModal(memberId) {
+      const m = appData.members.find(x => x.id === memberId);
+      if (!m) return;
+      showModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">Adjust Stars — ${esc(m.name)}</h3>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:18px;padding:16px 0;">
+          <button class="btn-secondary" style="font-size:18px;min-width:56px;" onclick="adjustMemberStarsUI('${esc(m.id)}', -1); openAdjustStarsModal('${esc(m.id)}');">-1</button>
+          <div style="font-size:32px;font-weight:800;color:var(--warning);">⭐ ${m.stars}</div>
+          <button class="btn-primary" style="font-size:18px;min-width:56px;" onclick="adjustMemberStarsUI('${esc(m.id)}', 1); openAdjustStarsModal('${esc(m.id)}');">+1</button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-primary" onclick="closeModal()">Done</button>
+        </div>
+      `);
+    }
+
+    async function adjustMemberStarsUI(memberId, delta) {
+      const m = appData.members.find(x => x.id === memberId);
+      if (!m) return;
+      const prev = m.stars;
+      m.stars = Math.max(0, m.stars + delta);
+      renderActiveView();
+
+      await postMutation(
+        { action: 'adjustStars', memberId, delta },
+        () => { m.stars = prev; }
       );
     }
 
@@ -3008,59 +4487,89 @@
                 </div>
               </div>
             </div>
-            <button class="btn-secondary" style="min-height:36px;padding:0 12px;font-size:12px;" onclick="openEditMemberModal('${esc(m.id)}')">Edit</button>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button class="btn-secondary" style="min-height:34px;padding:0 10px;font-size:12px;" onclick="adjustMemberStarsUI('${esc(m.id)}', -1)" title="Remove 1 Star">-1★</button>
+              <button class="btn-secondary" style="min-height:34px;padding:0 10px;font-size:12px;" onclick="adjustMemberStarsUI('${esc(m.id)}', 1)" title="Award 1 Bonus Star">+1★</button>
+              <button class="btn-secondary" style="min-height:34px;padding:0 12px;font-size:12px;" onclick="openEditMemberModal('${esc(m.id)}')">Edit</button>
+            </div>
           </div>
           <div class="profile-actions">
-            <button class="${m.active ? 'btn-secondary' : 'btn-primary'}" style="min-height:38px;padding:0 12px;font-size:12px;flex:1;" onclick="toggleMemberActive('${esc(m.id)}')">
+            <button class="btn-secondary" style="min-height:36px;padding:0 12px;font-size:12px;flex:1;" onclick="toggleMemberActive('${esc(m.id)}')">
               ${m.active ? 'Move to Storage' : 'Activate on Board'}
             </button>
-            <button class="${m.showInRoutines ? 'btn-primary' : 'btn-secondary'}" style="min-height:38px;padding:0 12px;font-size:12px;flex:1;" onclick="toggleMemberRoutines('${esc(m.id)}')">
-              ${m.showInRoutines ? '☀️ Kids\' Routines: ON' : 'Kids\' Routines: OFF'}
+            <button class="${m.showInRoutines ? 'btn-primary' : 'btn-secondary'}" style="min-height:36px;padding:0 12px;font-size:12px;flex:1;" onclick="toggleMemberRoutines('${esc(m.id)}')">
+              ${m.showInRoutines ? '✓ Kids\' Routines' : '+ Kids\' Routines'}
             </button>
           </div>
         </div>
       `).join('');
 
+      const wPrefs = prefs.weather || { city: 'Tucson, AZ', unit: 'fahrenheit' };
+
       container.innerHTML = `
         <div class="settings-wrap">
-          <!-- Google Apps Script Sync Card -->
+          <!-- Google Sync Card -->
           <div class="settings-card">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;">
-              <h2 class="settings-title">Google Apps Script Sync</h2>
-              <span class="status-pill ${statusClass}">${statusLabel}</span>
+              <h2 class="settings-title" style="margin:0;">Google Calendar &amp; Sheets Sync</h2>
+              <span class="status-pill ${statusClass}">${esc(statusLabel)}</span>
             </div>
-            <p class="settings-desc">Saved privately on this iPad only. Paste your Apps Script Web App URL (ending in <code>/exec</code>) and Secret PIN.</p>
-
-            ${ui.syncError ? `<div style="background:var(--danger-soft);color:var(--danger);padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;margin-bottom:14px;">${esc(ui.syncError)}</div>` : ''}
-
+            <p class="settings-desc">Paste your Google Apps Script Web App URL (ending in <code>/exec</code>) and your Secret PIN to sync calendars, routines, chores, rewards, countdowns, and your weekly meal plan.</p>
+            ${ui.syncError ? `<div style="padding:10px 14px;border-radius:12px;background:var(--danger-soft);color:var(--danger);font-size:13px;font-weight:700;margin-bottom:14px;">${esc(ui.syncError)}</div>` : ''}
             <form onsubmit="saveSyncSettings(event)">
               <div class="form-group">
-                <label class="form-label">Web App URL (/exec)</label>
-                <input id="setScriptUrl" class="form-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(config.url)}" />
+                <label class="form-label">Web App URL</label>
+                <input id="setScriptUrl" class="form-input" type="url" value="${esc(config.url)}" placeholder="https://script.google.com/macros/s/.../exec" />
               </div>
               <div class="form-group">
-                <label class="form-label">Secret PIN</label>
+                <label class="form-label">Secret PIN (API Token)</label>
                 <div class="input-with-btn">
-                  <input id="setApiToken" class="form-input" type="password" placeholder="Your secret PIN" value="${esc(config.pin)}" />
+                  <input id="setApiToken" class="form-input" type="password" value="${esc(config.pin)}" placeholder="Enter your PIN (without ?token=)" />
                   <button type="button" class="btn-secondary" onclick="togglePinVisibility()">Show</button>
                 </div>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;">
+                <button type="button" class="btn-secondary" onclick="disconnectSync()">Use Demo Mode</button>
                 <button type="submit" class="btn-primary">Save &amp; Sync Now</button>
-                ${isLiveMode() ? `<button type="button" class="btn-danger" onclick="disconnectSync()">Disconnect (Demo Mode)</button>` : ''}
               </div>
             </form>
+          </div>
+
+          <!-- Local Weather Card -->
+          <div class="settings-card">
+            <h2 class="settings-title">Local Weather</h2>
+            <p class="settings-desc">Powered by Open-Meteo (free, no API key). Current location: <strong>${esc(wPrefs.city)}</strong></p>
+
+            <div class="form-group">
+              <label class="form-label">Search City</label>
+              <div class="input-with-btn">
+                <input id="weatherCitySearch" class="form-input" type="text" placeholder="e.g., Tucson, Phoenix, Denver" onkeydown="if(event.key==='Enter'){event.preventDefault();searchWeatherCity();}" />
+                <button type="button" class="btn-primary" onclick="searchWeatherCity()">Search</button>
+              </div>
+              <div id="weatherCityResults" class="city-results"></div>
+            </div>
+
+            <div class="pref-row" style="padding-bottom:0;border-bottom:none;">
+              <div>
+                <div class="pref-label">Temperature Unit</div>
+                <div class="pref-sub">Switch between Fahrenheit (°F) and Celsius (°C).</div>
+              </div>
+              <div class="segmented">
+                <button class="seg-btn ${wPrefs.unit === 'fahrenheit' ? 'active' : ''}" onclick="setWeatherUnit('fahrenheit')">°F</button>
+                <button class="seg-btn ${wPrefs.unit === 'celsius' ? 'active' : ''}" onclick="setWeatherUnit('celsius')">°C</button>
+              </div>
+            </div>
           </div>
 
           <!-- Appearance & Display Card -->
           <div class="settings-card">
             <h2 class="settings-title">Appearance &amp; Display</h2>
-            <p class="settings-desc">Customize theme, clock format, and readability on your iPad.</p>
+            <p class="settings-desc">Customize theme schedule, clock style, text size, and meal nutrition display for your iPad.</p>
 
             <div class="pref-row">
               <div>
                 <div class="pref-label">Theme Mode</div>
-                <div class="pref-sub">Switch between Light, Dark, or Auto (Dark 7:00 PM – 6:30 AM).</div>
+                <div class="pref-sub">Auto switches to Dark Mode from 7:00 PM to 6:30 AM.</div>
               </div>
               <div class="segmented">
                 <button class="seg-btn ${prefs.themeMode === 'light' ? 'active' : ''}" onclick="setPref('themeMode', 'light')">Light</button>
@@ -3072,7 +4581,7 @@
             <div class="pref-row">
               <div>
                 <div class="pref-label">Clock Format</div>
-                <div class="pref-sub">Switch between 12-hour (AM/PM) and 24-hour time.</div>
+                <div class="pref-sub">Choose 12-hour or 24-hour time across the dashboard.</div>
               </div>
               <div class="segmented">
                 <button class="seg-btn ${!prefs.clock24h ? 'active' : ''}" onclick="setPref('clock24h', false)">12-Hour</button>
@@ -3083,7 +4592,7 @@
             <div class="pref-row">
               <div>
                 <div class="pref-label">Text Size</div>
-                <div class="pref-sub">Make text larger for easier reading from across the room.</div>
+                <div class="pref-sub">Increase font sizes for easier reading across the kitchen.</div>
               </div>
               <div class="segmented">
                 <button class="seg-btn ${!prefs.largeText ? 'active' : ''}" onclick="setPref('largeText', false)">Standard</button>
@@ -3093,20 +4602,20 @@
 
             <div class="pref-row">
               <div>
-                <div class="pref-label">Show Nutrition Estimates on Meal Plan</div>
-                <div class="pref-sub">Display Adam's estimated calories &amp; protein on Full Day Prep &amp; Meal Details.</div>
+                <div class="pref-label">Meal Nutrition Estimates</div>
+                <div class="pref-sub">Show estimated calories &amp; protein in Full Day Prep and Meal Details.</div>
               </div>
               <div class="segmented">
-                <button class="seg-btn ${prefs.showNutrition ? 'active' : ''}" onclick="setPref('showNutrition', true)">On</button>
-                <button class="seg-btn ${!prefs.showNutrition ? 'active' : ''}" onclick="setPref('showNutrition', false)">Off</button>
+                <button class="seg-btn ${prefs.showNutrition ? 'active' : ''}" onclick="setPref('showNutrition', true)">Show</button>
+                <button class="seg-btn ${!prefs.showNutrition ? 'active' : ''}" onclick="setPref('showNutrition', false)">Hide</button>
               </div>
             </div>
           </div>
 
           <!-- Household Profiles Card -->
           <div class="settings-card">
-            <h2 class="settings-title">Household Profiles (4)</h2>
-            <p class="settings-desc">Edit names and colors, toggle Active on Board (keeps Baby in storage until ready), or enable Kids' Routines.</p>
+            <h2 class="settings-title">Household Profiles (${appData.members.length})</h2>
+            <p class="settings-desc">Edit names and colors, adjust star balances, toggle Active on Board (keeps Baby in storage until ready), or enable Kids' Routines.</p>
             <div class="profiles-grid">${profilesHtml}</div>
           </div>
         </div>
@@ -3326,6 +4835,7 @@
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', () => {
       document.body.classList.toggle('large-text', Boolean(prefs.largeText));
+      document.documentElement.setAttribute('data-text-size', prefs.largeText ? 'large' : 'standard');
       applyTheme();
       updateClock();
       setInterval(() => {
@@ -3334,7 +4844,9 @@
       }, 15000);
 
       updateSyncIndicators();
-      renderCalendar();
+      loadCachedWeather();
+      fetchWeather(false);
+      renderDashboard();
       startAutoRefresh();
 
       if (isLiveMode()) {
