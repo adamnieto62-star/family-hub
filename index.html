@@ -1736,9 +1736,9 @@
     const CACHE_KEY = 'familyHub_cache';
     const WEATHER_CACHE_KEY = 'familyHub_weather';
 
-    const DEFAULT_CALENDARS = [
-      { id: 'adam.nieto62@gmail.com', label: 'Adam', color: '#3B82F6' },
-      { id: '4uf1did7i13j4u6mkeempd4f94@group.calendar.google.com', label: 'FamBam', color: '#10B981' }
+    const DEMO_CALENDARS = [
+      { id: 'demo-cal-1', label: 'Personal', color: '#3B82F6' },
+      { id: 'demo-cal-2', label: 'Family', color: '#10B981' }
     ];
 
     const ROUTINE_EMOJIS = ['🦷', '👕', '🥣', '🎒', '👟', '🛁', '🩳', '📚', '🧸', '🌙', '💧', '🛏️', '🧴', '✨'];
@@ -1755,45 +1755,46 @@
 
     function createDemoData() {
       return {
+        calendars: [...DEMO_CALENDARS],
         events: [
           {
-            id: 'demo-e1', calendarId: DEFAULT_CALENDARS[1].id, calendarLabel: 'FamBam', color: '#10B981',
-            title: 'Pediatrician Checkup (5-mo)', description: 'Bring immunization card & diaper bag.',
-            location: 'Desert Pediatrics', allDay: false, start: offsetISO(0, 10, 30), end: offsetISO(0, 11, 30)
+            id: 'demo-e1', calendarId: DEMO_CALENDARS[1].id, calendarLabel: 'Family', color: '#10B981',
+            title: 'Doctor Checkup', description: 'Bring insurance card and notes.',
+            location: 'Main Street Clinic', allDay: false, start: offsetISO(0, 10, 30), end: offsetISO(0, 11, 30)
           },
           {
-            id: 'demo-e2', calendarId: DEFAULT_CALENDARS[1].id, calendarLabel: 'FamBam', color: '#10B981',
-            title: 'Gymnastics Practice', description: 'Pack leotard, hair tie, and water bottle.',
-            location: 'Tucson Gymnastics', allDay: false, start: offsetISO(0, 16, 30), end: offsetISO(0, 18, 0)
+            id: 'demo-e2', calendarId: DEMO_CALENDARS[1].id, calendarLabel: 'Family', color: '#10B981',
+            title: 'Soccer Practice', description: 'Pack water bottle and shin guards.',
+            location: 'Community Park', allDay: false, start: offsetISO(0, 16, 30), end: offsetISO(0, 18, 0)
           },
           {
-            id: 'demo-e3', calendarId: DEFAULT_CALENDARS[0].id, calendarLabel: 'Adam', color: '#3B82F6',
+            id: 'demo-e3', calendarId: DEMO_CALENDARS[0].id, calendarLabel: 'Personal', color: '#3B82F6',
             title: 'Dentist Appointment', description: 'Routine cleaning',
-            location: 'Main St Dental', allDay: false, start: offsetISO(1, 9, 0), end: offsetISO(1, 10, 0)
+            location: 'Downtown Dental', allDay: false, start: offsetISO(1, 9, 0), end: offsetISO(1, 10, 0)
           },
           {
-            id: 'demo-e4', calendarId: DEFAULT_CALENDARS[1].id, calendarLabel: 'FamBam', color: '#10B981',
+            id: 'demo-e4', calendarId: DEMO_CALENDARS[1].id, calendarLabel: 'Family', color: '#10B981',
             title: 'Trash & Recycling Pickup', description: 'Put bins out the night before.',
             location: '', allDay: true, start: offsetISO(2, 0, 0), end: offsetISO(3, 0, 0)
           },
           {
-            id: 'demo-e5', calendarId: DEFAULT_CALENDARS[1].id, calendarLabel: 'FamBam', color: '#10B981',
-            title: 'Family Pizza & Movie Night', description: 'Kiddo picks the movie!',
+            id: 'demo-e5', calendarId: DEMO_CALENDARS[1].id, calendarLabel: 'Family', color: '#10B981',
+            title: 'Family Pizza & Movie Night', description: 'Vote on the movie!',
             location: 'Home', allDay: false, start: offsetISO(4, 18, 0), end: offsetISO(4, 20, 30)
           }
         ],
         members: [
-          { id: 'm1', name: 'Adam', color: '#3B82F6', active: true, stars: 4, showInRoutines: false },
-          { id: 'm2', name: 'Lauren', color: '#EC4899', active: true, stars: 5, showInRoutines: false },
+          { id: 'm1', name: 'Parent 1', color: '#3B82F6', active: true, stars: 4, showInRoutines: false },
+          { id: 'm2', name: 'Parent 2', color: '#EC4899', active: true, stars: 5, showInRoutines: false },
           { id: 'm3', name: 'Kiddo', color: '#F59E0B', active: true, stars: 12, showInRoutines: true },
-          { id: 'm4', name: 'Baby', color: '#10B981', active: false, stars: 0, showInRoutines: true }
+          { id: 'm4', name: 'Little One', color: '#10B981', active: false, stars: 0, showInRoutines: true }
         ],
         chores: [
           { id: 'c1', memberId: 'm1', title: 'Empty dishwasher', timeOfDay: 'Morning', done: true, stars: 1 },
           { id: 'c2', memberId: 'm1', title: 'Take out trash & recycling', timeOfDay: 'Evening', done: false, stars: 1 },
           { id: 'c3', memberId: 'm2', title: 'Prep lunches', timeOfDay: 'Morning', done: true, stars: 1 },
           { id: 'c4', memberId: 'm2', title: 'Evening kitchen reset', timeOfDay: 'Evening', done: false, stars: 1 },
-          { id: 'c5', memberId: 'm3', title: 'Feed the dog', timeOfDay: 'Morning', done: true, stars: 1 },
+          { id: 'c5', memberId: 'm3', title: 'Feed the pet', timeOfDay: 'Morning', done: true, stars: 1 },
           { id: 'c6', memberId: 'm3', title: 'Pick up living room toys', timeOfDay: 'Afternoon', done: false, stars: 2 },
           { id: 'c7', memberId: 'm4', title: 'Put books on shelf', timeOfDay: 'Evening', done: false, stars: 1 }
         ],
@@ -1810,11 +1811,11 @@
           { id: 'r10', memberId: 'm4', title: 'Brush teeth', emoji: '🦷', timeOfDay: 'Night', done: false, sortOrder: 1 }
         ],
         lists: [
-          { id: 'l1', listName: 'Groceries', text: 'Whole milk & oat milk', done: false },
-          { id: 'l2', listName: 'Groceries', text: 'Strawberries & bananas', done: false },
-          { id: 'l3', listName: 'Groceries', text: 'Diapers & wipes', done: true },
+          { id: 'l1', listName: 'Groceries', text: 'Milk & eggs', done: false },
+          { id: 'l2', listName: 'Groceries', text: 'Apples & bananas', done: false },
+          { id: 'l3', listName: 'Groceries', text: 'Whole grain bread', done: true },
           { id: 'l4', listName: 'Household To-Do', text: 'Change HVAC air filter', done: false },
-          { id: 'l5', listName: 'Household To-Do', text: 'Wash stroller seat cover', done: false }
+          { id: 'l5', listName: 'Household To-Do', text: 'Water porch plants', done: false }
         ],
         rewards: [
           { id: 'rw1', title: 'Ice Cream Trip', emoji: '🍦', cost: 10, note: 'Pick your favorite scoop!' },
@@ -1826,75 +1827,75 @@
         ],
         redemptions: [],
         countdowns: [
-          { id: 'cd1', title: 'New Year\'s Day', date: toLocalDateKey(new Date(Date.now() + 4 * 86400000)), emoji: '🎉', color: '#8B5CF6' },
-          { id: 'cd2', title: 'Gymnastics Showcase', date: toLocalDateKey(new Date(Date.now() + 18 * 86400000)), emoji: '🤸', color: '#EC4899' },
-          { id: 'cd3', title: 'Family Camping Trip', date: toLocalDateKey(new Date(Date.now() + 34 * 86400000)), emoji: '🏕️', color: '#10B981' }
+          { id: 'cd1', title: 'Family Game Night', date: toLocalDateKey(new Date(Date.now() + 5 * 86400000)), emoji: '🎉', color: '#8B5CF6' },
+          { id: 'cd2', title: 'Weekend Park Picnic', date: toLocalDateKey(new Date(Date.now() + 14 * 86400000)), emoji: '🏖️', color: '#EC4899' },
+          { id: 'cd3', title: 'Camping Trip', date: toLocalDateKey(new Date(Date.now() + 30 * 86400000)), emoji: '🏕️', color: '#10B981' }
         ],
         mealPlan: {
-          weekTitle: 'Week 1 (Sun Jan 3 – Sat Jan 9, 2027)',
+          weekTitle: 'Sample Weekly Meal Plan (Demo)',
           days: [
             {
-              day: 'Sun', date: 'Jan 3', schedule: 'Sunday prep day & grocery run',
-              adam: 'Egg whites & turkey bacon; Grilled chicken salad',
-              wife: 'Avocado toast; Chicken Caesar wrap',
-              daughter: 'Pancakes & berries; Mac & cheese + apple slices',
-              dinner: 'Lemon Garlic Chicken Breast w/ Parmesan Couscous & Roasted Broccoli',
-              appliance: 'Oven · 400°F · 22 min',
-              calories: '2,050 kcal', protein: '185g'
+              day: 'Sun', date: 'Sample', schedule: 'Grocery run & weekly prep',
+              adam: 'Oatmeal & berries; Chicken salad',
+              wife: 'Avocado toast; Turkey wrap',
+              daughter: 'Pancakes & fruit; Pasta + apple slices',
+              dinner: 'Herb Roasted Chicken w/ Rice Pilaf & Steamed Broccoli',
+              appliance: 'Oven · 400°F · 25 min',
+              calories: '1,950 kcal', protein: '130g'
             },
             {
-              day: 'Mon', date: 'Jan 4', schedule: 'Gymnastics 4:30–6:00 PM',
-              adam: 'Protein oats; Lemon chicken rice bowl',
-              wife: 'Greek yogurt parfait; Leftover chicken salad',
-              daughter: 'Waffles; Turkey roll-ups + banana before gym',
-              dinner: 'Slow-Cooker White-Meat Green Chile Chicken over Jasmine Rice',
-              appliance: 'Crock-Pot · 5 hrs Low',
-              calories: '2,100 kcal', protein: '192g'
+              day: 'Mon', date: 'Sample', schedule: 'Soccer practice 4:30 PM',
+              adam: 'Greek yogurt & fruit; Leftover chicken bowl',
+              wife: 'Smoothie; Chicken salad wrap',
+              daughter: 'Waffles; Cheese & crackers + banana',
+              dinner: 'Slow-Cooker Chicken Tacos w/ Black Beans & Salsa',
+              appliance: 'Slow Cooker · 5 hrs Low',
+              calories: '1,900 kcal', protein: '125g'
             },
             {
-              day: 'Tue', date: 'Jan 5', schedule: 'Normal work & school day',
-              adam: '3 eggs + sourdough; Green chile chicken bowl',
-              wife: 'Smoothie; Green chile chicken tacos',
-              daughter: 'Cereal & strawberries; PB&J + carrots',
-              dinner: 'Chicken Breast & Broccoli Hoisin Stir-Fry over Jasmine Rice',
-              appliance: 'Skillet · 18 min',
-              calories: '2,020 kcal', protein: '188g'
-            },
-            {
-              day: 'Wed', date: 'Jan 6', schedule: 'Gymnastics 4:30–6:00 PM',
-              adam: 'Protein shake + banana; Stir-fry leftovers',
-              wife: 'Egg bites; Tomato soup & grilled cheese',
-              daughter: 'Yogurt & granola; Cheese quesadilla + grapes',
-              dinner: 'Diced Turkey Breast & Veggie Egg Fried Rice',
+              day: 'Tue', date: 'Sample', schedule: 'Work & school day',
+              adam: 'Scrambled eggs; Leftover taco bowl',
+              wife: 'Yogurt parfait; Taco salad',
+              daughter: 'Cereal & berries; Turkey sandwich + carrots',
+              dinner: 'Veggie & Chicken Stir-Fry over Jasmine Rice',
               appliance: 'Skillet · 20 min',
-              calories: '2,080 kcal', protein: '190g'
+              calories: '1,880 kcal', protein: '120g'
             },
             {
-              day: 'Thu', date: 'Jan 7', schedule: 'Early dinner',
-              adam: 'Cottage cheese & berries; Turkey fried rice bowl',
-              wife: 'Overnight oats; Turkey fried rice',
-              daughter: 'Scrambled eggs; Ham & crackers bento',
-              dinner: "Adam's Spaghetti w/ Lean Turkey Breast Meatballs",
+              day: 'Wed', date: 'Sample', schedule: 'Midweek reset',
+              adam: 'Protein shake; Stir-fry leftovers',
+              wife: 'Egg bites; Tomato soup & toast',
+              daughter: 'Yogurt cup; Quesadilla + grapes',
+              dinner: 'Baked Pasta w/ Turkey Meatballs & Side Salad',
               appliance: 'Stovetop + Oven · 30 min',
-              calories: '2,150 kcal', protein: '195g'
+              calories: '2,000 kcal', protein: '128g'
             },
             {
-              day: 'Fri', date: 'Jan 8', schedule: 'Family Movie Night!',
-              adam: 'Protein pancakes; Turkey meatball bowl',
-              wife: 'Bagel & cream cheese; Caprese panini',
-              daughter: 'French toast sticks; Chicken nuggets & cucumbers',
-              dinner: 'Grilled BBQ Chicken Breast w/ Roasted Corn & Carrots',
-              appliance: 'Grill · 20 min',
-              calories: '2,120 kcal', protein: '188g'
+              day: 'Thu', date: 'Sample', schedule: 'Early dinner',
+              adam: 'Cottage cheese & apple; Leftover pasta',
+              wife: 'Overnight oats; Leftover pasta & salad',
+              daughter: 'Toast & eggs; Mini bento box',
+              dinner: 'Sheet-Pan Fajita Bowls w/ Roasted Peppers & Corn',
+              appliance: 'Oven · 425°F · 22 min',
+              calories: '1,920 kcal', protein: '122g'
             },
             {
-              day: 'Sat', date: 'Jan 9', schedule: 'Farmers market morning',
-              adam: 'Breakfast burritos; BBQ chicken wrap',
-              wife: 'Breakfast burritos; Farmers market salad',
-              daughter: 'Mini muffins & fruit; Cheese & crackers',
-              dinner: 'Lightened-Up Creamy Potato Soup w/ Sourdough',
+              day: 'Fri', date: 'Sample', schedule: 'Family Movie Night',
+              adam: 'Eggs & toast; Fajita bowl',
+              wife: 'Bagel & fruit; Caprese sandwich',
+              daughter: 'Muffin & fruit; Turkey roll-ups',
+              dinner: 'Homemade Flatbread Pizzas & Garden Salad',
+              appliance: 'Oven · 425°F · 15 min',
+              calories: '2,050 kcal', protein: '115g'
+            },
+            {
+              day: 'Sat', date: 'Sample', schedule: 'Weekend farmers market',
+              adam: 'Breakfast burritos; Grilled wrap',
+              wife: 'Breakfast burritos; Market salad',
+              daughter: 'Berry pancakes; Cheese & fruit plate',
+              dinner: 'Creamy Potato Vegetable Soup w/ Warm Sourdough',
               appliance: 'Dutch Oven · 35 min',
-              calories: '2,040 kcal', protein: '175g'
+              calories: '1,940 kcal', protein: '110g'
             }
           ]
         }
@@ -1939,7 +1940,7 @@
         clock24h: false,
         largeText: false,
         showNutrition: true,
-        weather: { city: 'Tucson, AZ', lat: 32.2226, lon: -110.9747, unit: 'fahrenheit' }
+        weather: { city: 'Denver, CO', lat: 39.7392, lon: -104.9903, unit: 'fahrenheit' }
       };
       try {
         const raw = localStorage.getItem(PREFS_KEY) || localStorage.getItem('family_hub_prefs_v1');
@@ -2082,13 +2083,29 @@
 
     function getKnownCalendars() {
       const map = new Map();
-      DEFAULT_CALENDARS.forEach(c => map.set(c.id, { ...c }));
+      if (Array.isArray(appData.calendars)) {
+        appData.calendars.forEach(c => {
+          if (c && c.id) map.set(c.id, { id: String(c.id), label: String(c.label || 'Calendar'), color: String(c.color || '#3B82F6') });
+        });
+      }
       appData.events.forEach(ev => {
         if (ev.calendarId && !map.has(ev.calendarId)) {
           map.set(ev.calendarId, { id: ev.calendarId, label: ev.calendarLabel || 'Calendar', color: ev.color || '#3B82F6' });
         }
       });
+      if (!map.size) {
+        DEMO_CALENDARS.forEach(c => map.set(c.id, { ...c }));
+      }
       return Array.from(map.values());
+    }
+
+    function getMealMemberLabels() {
+      const m = Array.isArray(appData.members) ? appData.members : [];
+      return {
+        p1: (m[0] && m[0].name) || 'Member 1',
+        p2: (m[1] && m[1].name) || 'Member 2',
+        kid: (m[2] && m[2].name) || 'Kids'
+      };
     }
 
     function splitDinnerHeadline(fullDinner) {
@@ -2175,9 +2192,19 @@
             : data.error);
         }
 
+        if (Array.isArray(data.calendars)) {
+          appData.calendars = data.calendars.map(c => ({
+            id: String(c.id || ''),
+            label: String(c.label || 'Calendar'),
+            color: String(c.color || '#3B82F6')
+          }));
+        } else {
+          appData.calendars = [];
+        }
+
         appData.events = Array.isArray(data.events) ? data.events.map(ev => ({
           id: String(ev.id || ''),
-          calendarId: String(ev.calendarId || DEFAULT_CALENDARS[0].id),
+          calendarId: String(ev.calendarId || DEMO_CALENDARS[0].id),
           calendarLabel: String(ev.calendarLabel || 'Calendar'),
           color: String(ev.color || '#3B82F6'),
           title: String(ev.title || '(No title)'),
@@ -2370,7 +2397,7 @@
     }
 
     async function fetchWeather(showFeedback = false) {
-      const w = prefs.weather || { city: 'Tucson, AZ', lat: 32.2226, lon: -110.9747, unit: 'fahrenheit' };
+      const w = prefs.weather || { city: 'Denver, CO', lat: 39.7392, lon: -104.9903, unit: 'fahrenheit' };
       try {
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=${w.unit}&wind_speed_unit=mph&timezone=auto&forecast_days=5`;
         const res = await fetch(url);
@@ -2432,7 +2459,7 @@
 
     function openWeatherModal() {
       const wd = ui.weatherData;
-      const city = (prefs.weather && prefs.weather.city) || 'Tucson, AZ';
+      const city = (prefs.weather && prefs.weather.city) || 'Denver, CO';
       if (!wd || !wd.current) {
         showModal(`
           <div class="modal-header">
@@ -2685,6 +2712,7 @@
       const { days, exactIndex, weekdayIndex } = getMealDayMatches();
       const tonightIdx = exactIndex >= 0 ? exactIndex : (weekdayIndex >= 0 ? weekdayIndex : 0);
       const meal = days[tonightIdx];
+      const mealLabels = getMealMemberLabels();
 
       let mealHtml = `<div class="event-empty" style="padding:18px 0;">No meal plan synced yet.</div>`;
       if (meal) {
@@ -2703,13 +2731,13 @@
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:8px;">
             ${meal.daughter ? `
               <div class="prep-block" style="border-left-color:#F59E0B;cursor:pointer;" onclick="openMealDetailModal(${tonightIdx})">
-                <div class="prep-block-label" style="color:#F59E0B;">Daughter Fuel</div>
+                <div class="prep-block-label" style="color:#F59E0B;">${esc(mealLabels.kid)} (Lunch &amp; Snacks)</div>
                 <div class="prep-block-text" style="font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(meal.daughter)}</div>
               </div>
             ` : ''}
             ${meal.wife ? `
               <div class="prep-block" style="border-left-color:#EC4899;cursor:pointer;" onclick="openMealDetailModal(${tonightIdx})">
-                <div class="prep-block-label" style="color:#EC4899;">Lauren (B/L)</div>
+                <div class="prep-block-label" style="color:#EC4899;">${esc(mealLabels.p2)} (B/L)</div>
                 <div class="prep-block-text" style="font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(meal.wife)}</div>
               </div>
             ` : ''}
@@ -2719,7 +2747,7 @@
 
       // 3. Weather Card
       const wd = ui.weatherData;
-      const city = (prefs.weather && prefs.weather.city) || 'Tucson, AZ';
+      const city = (prefs.weather && prefs.weather.city) || 'Denver, CO';
       let weatherBodyHtml = `<div class="event-empty" style="padding:16px 0;">Loading local weather for ${esc(city)}...</div>`;
       if (wd && wd.current) {
         const info = getWmoInfo(wd.current.weather_code, wd.current.is_day);
@@ -3257,7 +3285,7 @@
         <form onsubmit="submitAddEvent(event)">
           <div class="form-group">
             <label class="form-label">Event Title</label>
-            <input id="evTitle" class="form-input" type="text" required placeholder="e.g., Gymnastics Practice" />
+            <input id="evTitle" class="form-input" type="text" required placeholder="e.g., Soccer Practice" />
           </div>
           <div class="form-row-2">
             <div class="form-group">
@@ -3287,7 +3315,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Location (Optional)</label>
-            <input id="evLoc" class="form-input" type="text" placeholder="e.g., Tucson Gymnastics" />
+            <input id="evLoc" class="form-input" type="text" placeholder="e.g., Community Park" />
           </div>
           <div class="form-group">
             <label class="form-label">Notes (Optional)</label>
@@ -3315,7 +3343,7 @@
       const start = allDay ? new Date(`${dateStr}T00:00:00`).toISOString() : new Date(`${dateStr}T${startTime}:00`).toISOString();
       const end = allDay ? new Date(`${dateStr}T23:59:59`).toISOString() : new Date(`${dateStr}T${endTime}:00`).toISOString();
 
-      const calMeta = getKnownCalendars().find(c => c.id === calendarId) || DEFAULT_CALENDARS[0];
+      const calMeta = getKnownCalendars().find(c => c.id === calendarId) || DEMO_CALENDARS[0];
       const newEv = {
         id: 'temp-' + Date.now(), calendarId, calendarLabel: calMeta.label, color: calMeta.color,
         title, description, location, allDay, start, end
@@ -4205,6 +4233,7 @@
         container.innerHTML = toolbarHtml + `<div class="meal-grid-dinner">${cardsHtml}</div>`;
       } else {
         // FULL DAY PREP (2-column spacious cards with color-accented blocks)
+        const mealLabels = getMealMemberLabels();
         const cardsHtml = days.map((d, idx) => {
           const isExactToday = idx === exactIndex;
           const isFallbackWeekday = exactIndex === -1 && idx === weekdayIndex;
@@ -4230,17 +4259,17 @@
                 ` : ''}
 
                 <div class="prep-block" style="border-left-color:#3B82F6;">
-                  <div class="prep-block-label" style="color:#3B82F6;">Adam (B/L)</div>
+                  <div class="prep-block-label" style="color:#3B82F6;">${esc(mealLabels.p1)} (B/L)</div>
                   <div class="prep-block-text">${esc(d.adam || '—')}</div>
                 </div>
 
                 <div class="prep-block" style="border-left-color:#EC4899;">
-                  <div class="prep-block-label" style="color:#EC4899;">Lauren (B/L)</div>
+                  <div class="prep-block-label" style="color:#EC4899;">${esc(mealLabels.p2)} (B/L)</div>
                   <div class="prep-block-text">${esc(d.wife || '—')}</div>
                 </div>
 
                 <div class="prep-block" style="border-left-color:#F59E0B;">
-                  <div class="prep-block-label" style="color:#F59E0B;">Daughter (School &amp; Gymnastics)</div>
+                  <div class="prep-block-label" style="color:#F59E0B;">${esc(mealLabels.kid)} (Lunch &amp; Snacks)</div>
                   <div class="prep-block-text">${esc(d.daughter || '—')}</div>
                 </div>
 
@@ -4268,6 +4297,7 @@
       if (!d) return;
 
       const showNutr = prefs.showNutrition && (d.calories || d.protein);
+      const mealLabels = getMealMemberLabels();
 
       showModal(`
         <div class="modal-header">
@@ -4286,24 +4316,24 @@
           </div>
 
           <div class="prep-block" style="border-left-color:#3B82F6;">
-            <div class="prep-block-label" style="color:#3B82F6;">Adam (Breakfast &amp; Lunch)</div>
+            <div class="prep-block-label" style="color:#3B82F6;">${esc(mealLabels.p1)} (Breakfast &amp; Lunch)</div>
             <div class="prep-block-text">${esc(d.adam || '—')}</div>
           </div>
 
           <div class="prep-block" style="border-left-color:#EC4899;">
-            <div class="prep-block-label" style="color:#EC4899;">Lauren (Breakfast &amp; Lunch)</div>
+            <div class="prep-block-label" style="color:#EC4899;">${esc(mealLabels.p2)} (Breakfast &amp; Lunch)</div>
             <div class="prep-block-text">${esc(d.wife || '—')}</div>
           </div>
 
           <div class="prep-block" style="border-left-color:#F59E0B;">
-            <div class="prep-block-label" style="color:#F59E0B;">Daughter (School &amp; Gymnastics)</div>
+            <div class="prep-block-label" style="color:#F59E0B;">${esc(mealLabels.kid)} (Lunch &amp; Snacks)</div>
             <div class="prep-block-text">${esc(d.daughter || '—')}</div>
           </div>
         </div>
 
         ${showNutr ? `
           <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface-soft);font-size:13px;font-weight:700;color:var(--text-muted);">
-            <span>Adam Est. Calories: <strong style="color:var(--text);">${esc(d.calories || '—')}</strong></span>
+            <span>${esc(mealLabels.p1)} Est. Calories: <strong style="color:var(--text);">${esc(d.calories || '—')}</strong></span>
             <span>Protein: <strong style="color:var(--text);">${esc(d.protein || '—')}</strong></span>
           </div>
         ` : ''}
@@ -4437,7 +4467,7 @@
         <form onsubmit="submitNewList(event)">
           <div class="form-group">
             <label class="form-label">List Name</label>
-            <input id="newListName" class="form-input" type="text" required placeholder="e.g., Baby Supplies, Costco Run" />
+            <input id="newListName" class="form-input" type="text" required placeholder="e.g., Packing List, Hardware Store" />
           </div>
           <div class="modal-actions">
             <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
@@ -4504,7 +4534,7 @@
         </div>
       `).join('');
 
-      const wPrefs = prefs.weather || { city: 'Tucson, AZ', unit: 'fahrenheit' };
+      const wPrefs = prefs.weather || { city: 'Denver, CO', unit: 'fahrenheit' };
 
       container.innerHTML = `
         <div class="settings-wrap">
@@ -4543,7 +4573,7 @@
             <div class="form-group">
               <label class="form-label">Search City</label>
               <div class="input-with-btn">
-                <input id="weatherCitySearch" class="form-input" type="text" placeholder="e.g., Tucson, Phoenix, Denver" onkeydown="if(event.key==='Enter'){event.preventDefault();searchWeatherCity();}" />
+                <input id="weatherCitySearch" class="form-input" type="text" placeholder="e.g., Chicago, Seattle, Austin" onkeydown="if(event.key==='Enter'){event.preventDefault();searchWeatherCity();}" />
                 <button type="button" class="btn-primary" onclick="searchWeatherCity()">Search</button>
               </div>
               <div id="weatherCityResults" class="city-results"></div>
@@ -4615,7 +4645,7 @@
           <!-- Household Profiles Card -->
           <div class="settings-card">
             <h2 class="settings-title">Household Profiles (${appData.members.length})</h2>
-            <p class="settings-desc">Edit names and colors, adjust star balances, toggle Active on Board (keeps Baby in storage until ready), or enable Kids' Routines.</p>
+            <p class="settings-desc">Edit names and colors, adjust star balances, toggle Active on Board (keeps inactive profiles in storage until ready), or enable Kids' Routines.</p>
             <div class="profiles-grid">${profilesHtml}</div>
           </div>
         </div>
