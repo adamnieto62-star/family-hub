@@ -1334,16 +1334,16 @@
           { id: 'c7', memberId: 'm4', title: 'Put books on shelf', timeOfDay: 'Evening', done: false, stars: 1 }
         ],
         routines: [
-          { id: 'r1', memberId: 'm3', title: 'Make bed', emoji: '🛏️', period: 'Morning', done: true, sortOrder: 1 },
-          { id: 'r2', memberId: 'm3', title: 'Get dressed', emoji: '👕', period: 'Morning', done: true, sortOrder: 2 },
-          { id: 'r3', memberId: 'm3', title: 'Eat breakfast', emoji: '🥣', period: 'Morning', done: false, sortOrder: 3 },
-          { id: 'r4', memberId: 'm3', title: 'Brush teeth', emoji: '🦷', period: 'Morning', done: false, sortOrder: 4 },
-          { id: 'r5', memberId: 'm3', title: 'Pack backpack & water', emoji: '🎒', period: 'Morning', done: false, sortOrder: 5 },
-          { id: 'r6', memberId: 'm3', title: 'Bath / Shower', emoji: '🛁', period: 'Night', done: false, sortOrder: 1 },
-          { id: 'r7', memberId: 'm3', title: 'Put on pajamas', emoji: '🩳', period: 'Night', done: false, sortOrder: 2 },
-          { id: 'r8', memberId: 'm3', title: 'Brush teeth', emoji: '🦷', period: 'Night', done: false, sortOrder: 3 },
-          { id: 'r9', memberId: 'm3', title: 'Story time', emoji: '📚', period: 'Night', done: false, sortOrder: 4 },
-          { id: 'r10', memberId: 'm4', title: 'Brush teeth', emoji: '🦷', period: 'Night', done: false, sortOrder: 1 }
+          { id: 'r1', memberId: 'm3', title: 'Make bed', emoji: '🛏️', timeOfDay: 'Morning', done: true, sortOrder: 1 },
+          { id: 'r2', memberId: 'm3', title: 'Get dressed', emoji: '👕', timeOfDay: 'Morning', done: true, sortOrder: 2 },
+          { id: 'r3', memberId: 'm3', title: 'Eat breakfast', emoji: '🥣', timeOfDay: 'Morning', done: false, sortOrder: 3 },
+          { id: 'r4', memberId: 'm3', title: 'Brush teeth', emoji: '🦷', timeOfDay: 'Morning', done: false, sortOrder: 4 },
+          { id: 'r5', memberId: 'm3', title: 'Pack backpack & water', emoji: '🎒', timeOfDay: 'Morning', done: false, sortOrder: 5 },
+          { id: 'r6', memberId: 'm3', title: 'Bath / Shower', emoji: '🛁', timeOfDay: 'Night', done: false, sortOrder: 1 },
+          { id: 'r7', memberId: 'm3', title: 'Put on pajamas', emoji: '🩳', timeOfDay: 'Night', done: false, sortOrder: 2 },
+          { id: 'r8', memberId: 'm3', title: 'Brush teeth', emoji: '🦷', timeOfDay: 'Night', done: false, sortOrder: 3 },
+          { id: 'r9', memberId: 'm3', title: 'Story time', emoji: '📚', timeOfDay: 'Night', done: false, sortOrder: 4 },
+          { id: 'r10', memberId: 'm4', title: 'Brush teeth', emoji: '🦷', timeOfDay: 'Night', done: false, sortOrder: 1 }
         ],
         lists: [
           { id: 'l1', listName: 'Groceries', text: 'Whole milk & oat milk', done: false },
@@ -1500,7 +1500,7 @@
       calMode: 'week', // 'week' | 'month'
       calAnchor: new Date(),
       calFilter: 'all',
-      routinePeriod: 'Auto', // 'Auto' | 'Morning' | 'Night' | 'All'
+      routinePeriod: 'Auto', // 'Auto' | 'Morning' | 'Night' | 'Both'
       choreFilter: 'All Day', // 'All Day' | 'Morning' | 'Afternoon' | 'Evening'
       mealMode: 'dinner', // 'dinner' | 'full'
       syncState: 'demo', // 'demo' | 'syncing' | 'connected' | 'error'
@@ -1551,6 +1551,19 @@
        ========================================================================= */
     function toBool(v) { return v === true || v === 'TRUE' || v === 'true' || v === 1; }
     function toNum(v, fb = 0) { const n = Number(v); return Number.isFinite(n) ? n : fb; }
+
+    function normalizeRoutinePeriod(item) {
+      const raw = (item && (item.timeOfDay ?? item.period ?? item.time) || '').toString().trim().toLowerCase();
+      if (raw.includes('night') || raw.includes('evening') || raw.includes('bed') || raw.includes('pm')) {
+        return 'Night';
+      }
+      return 'Morning';
+    }
+
+    function isMorningAutoWindow() {
+      const hour = new Date().getHours();
+      return hour >= 4 && hour < 15;
+    }
 
     function toLocalDateKey(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1681,15 +1694,19 @@
         })) : [];
 
         if (Array.isArray(data.routines)) {
-          appData.routines = data.routines.map(r => ({
-            id: String(r.id),
-            memberId: String(r.memberId),
-            title: String(r.title || ''),
-            period: String(r.period || 'Morning'),
-            emoji: String(r.emoji || '✨'),
-            done: toBool(r.done),
-            sortOrder: toNum(r.sortOrder, 99)
-          }));
+          appData.routines = data.routines.map(r => {
+            const normalized = normalizeRoutinePeriod(r);
+            return {
+              id: String(r.id),
+              memberId: String(r.memberId),
+              title: String(r.title || ''),
+              timeOfDay: normalized,
+              period: normalized,
+              emoji: String(r.emoji || r.icon || '✨'),
+              done: toBool(r.done),
+              sortOrder: toNum(r.sortOrder, 99)
+            };
+          });
         }
 
         appData.lists = Array.isArray(data.lists) ? data.lists.map(l => ({
@@ -2168,29 +2185,29 @@
     function setRoutinePeriod(p) { ui.routinePeriod = p; renderRoutines(); }
 
     function getVisibleRoutinePeriods() {
-      if (ui.routinePeriod === 'All') return ['Morning', 'Night'];
+      if (ui.routinePeriod === 'Both') return ['Morning', 'Night'];
       if (ui.routinePeriod === 'Morning') return ['Morning'];
       if (ui.routinePeriod === 'Night') return ['Night'];
-      // Auto: Morning before 3 PM (15:00), Night from 3 PM onward
-      return new Date().getHours() < 15 ? ['Morning'] : ['Night'];
+      // Auto: Morning 4:00 AM–2:59 PM, Night 3:00 PM–3:59 AM
+      return isMorningAutoWindow() ? ['Morning'] : ['Night'];
     }
 
     function renderRoutines() {
       const container = document.getElementById('view-routines');
       const routineKids = appData.members.filter(m => m.active && m.showInRoutines);
       const periods = getVisibleRoutinePeriods();
-      const autoLabel = new Date().getHours() < 15 ? 'Auto (Morning)' : 'Auto (Night)';
+      const autoLabel = isMorningAutoWindow() ? 'Auto (Morning)' : 'Auto (Night)';
 
       const periodPills = [
         { key: 'Auto', label: autoLabel },
         { key: 'Morning', label: 'Morning ☀️' },
         { key: 'Night', label: 'Night 🌙' },
-        { key: 'All', label: 'All' }
+        { key: 'Both', label: 'Both' }
       ].map(p => `
         <button class="filter-pill ${ui.routinePeriod === p.key ? 'active' : ''}" onclick="setRoutinePeriod('${p.key}')">${p.label}</button>
       `).join('');
 
-      const resetLabel = periods.length === 1 ? `Reset ${periods[0]}` : 'Reset All';
+      const resetLabel = periods.length === 1 ? `Reset ${periods[0]}` : 'Reset Both';
 
       const toolbarHtml = `
         <div class="toolbar">
@@ -2218,11 +2235,11 @@
           .filter(r => r.memberId === kid.id)
           .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
 
-        const visible = kidRoutines.filter(r => periods.includes(r.period));
+        const visible = kidRoutines.filter(r => periods.includes(normalizeRoutinePeriod(r)));
         const doneVisible = visible.filter(r => r.done).length;
 
         const blocksHtml = periods.map(period => {
-          const steps = kidRoutines.filter(r => r.period === period);
+          const steps = kidRoutines.filter(r => normalizeRoutinePeriod(r) === period);
           const doneCount = steps.filter(r => r.done).length;
           const pct = steps.length ? Math.round((doneCount / steps.length) * 100) : 0;
           const icon = period === 'Morning' ? '☀️' : '🌙';
@@ -2231,7 +2248,7 @@
             ? steps.map(step => `
                 <div class="routine-step-card ${step.done ? 'done' : ''}">
                   <button class="routine-step-tap" onclick="toggleRoutine('${esc(step.id)}', event)">
-                    <span class="routine-emoji">${esc(step.emoji || '✨')}</span>
+                    <span class="routine-emoji">${esc(step.emoji || step.icon || '✨')}</span>
                     <span class="routine-step-title">${esc(step.title)}</span>
                   </button>
                   <div style="display:flex;align-items:center;gap:4px;">
@@ -2283,17 +2300,18 @@
       const step = appData.routines.find(r => r.id === routineId);
       if (!step) return;
 
+      const stepPeriod = normalizeRoutinePeriod(step);
       const prevDone = step.done;
       step.done = !step.done;
       renderRoutines();
 
       if (step.done) {
-        const siblings = appData.routines.filter(r => r.memberId === step.memberId && r.period === step.period);
+        const siblings = appData.routines.filter(r => r.memberId === step.memberId && normalizeRoutinePeriod(r) === stepPeriod);
         const allFinished = siblings.length > 0 && siblings.every(r => r.done);
         if (allFinished) {
           const kid = appData.members.find(m => m.id === step.memberId);
           triggerConfetti(window.innerWidth / 2, window.innerHeight * 0.35, true);
-          showToast(`🎉 Awesome job, ${kid ? kid.name : 'kiddo'}! ${step.period} routine complete!`);
+          showToast(`🎉 Awesome job, ${kid ? kid.name : 'kiddo'}! ${stepPeriod} routine complete!`);
         } else if (clickEvent) {
           triggerConfetti(clickEvent.clientX, clickEvent.clientY, false);
         }
@@ -2312,7 +2330,7 @@
         `<option value="${esc(m.id)}" ${m.id === prefillMemberId ? 'selected' : ''}>${esc(m.name)}</option>`
       ).join('');
 
-      const defaultPeriod = new Date().getHours() < 15 ? 'Morning' : 'Night';
+      const defaultPeriod = isMorningAutoWindow() ? 'Morning' : 'Night';
       const emojiBtns = ROUTINE_EMOJIS.map((em, i) => `
         <button type="button" class="emoji-opt ${i === 0 ? 'selected' : ''}" onclick="pickRoutineEmoji('${em}', this)">${em}</button>
       `).join('');
@@ -2362,14 +2380,15 @@
     async function submitAddRoutine(e) {
       e.preventDefault();
       const memberId = document.getElementById('rtMember').value;
-      const period = document.getElementById('rtPeriod').value;
-      const existing = appData.routines.filter(r => r.memberId === memberId && r.period === period);
+      const timeOfDay = document.getElementById('rtPeriod').value;
+      const existing = appData.routines.filter(r => r.memberId === memberId && normalizeRoutinePeriod(r) === timeOfDay);
 
       const routine = {
         id: 'r' + Date.now(),
         memberId,
         title: document.getElementById('rtTitle').value.trim(),
-        period,
+        timeOfDay,
+        period: timeOfDay,
         emoji: document.getElementById('rtEmoji').value || '✨',
         done: false,
         sortOrder: existing.length + 1
@@ -2382,7 +2401,7 @@
       showToast('Routine step added');
 
       await postMutation(
-        { action: 'addRoutine', routine: { id: routine.id, memberId, title: routine.title, period, emoji: routine.emoji, sortOrder: routine.sortOrder } },
+        { action: 'addRoutine', routine: { id: routine.id, memberId, title: routine.title, timeOfDay, emoji: routine.emoji, done: false } },
         () => { appData.routines = prev; }
       );
     }
@@ -2400,8 +2419,8 @@
 
     function confirmResetRoutines() {
       const periods = getVisibleRoutinePeriods();
-      const periodParam = periods.length === 1 ? periods[0] : 'All';
-      const label = periodParam === 'All' ? 'all Morning and Night' : `all ${periodParam}`;
+      const periodParam = periods.length === 1 ? periods[0] : 'Both';
+      const label = periodParam === 'Both' ? 'all Morning and Night' : `all ${periodParam}`;
 
       showModal(`
         <div class="modal-header">
@@ -2419,7 +2438,7 @@
     async function executeResetRoutines(periodParam) {
       const prev = appData.routines.map(r => ({ ...r }));
       appData.routines.forEach(r => {
-        if (periodParam === 'All' || r.period === periodParam) r.done = false;
+        if (periodParam === 'Both' || normalizeRoutinePeriod(r) === periodParam) r.done = false;
       });
       closeModal();
       renderRoutines();
