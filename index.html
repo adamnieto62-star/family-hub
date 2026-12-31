@@ -1135,6 +1135,145 @@
     }
     .voice-status.listening { color: var(--danger); }
 
+    /* Finger-Drawing Whiteboard Controls & Previews */
+    .note-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .note-mode-tab {
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .note-mode-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    .note-tab-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: none;
+    }
+    .note-tab-dot.visible { display: inline-block; }
+
+    .draw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .draw-colors {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .draw-color-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .draw-color-btn.selected {
+      border-color: var(--accent);
+      transform: scale(1.16);
+    }
+    .draw-sizes {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .draw-size-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .draw-size-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .draw-size-dot {
+      border-radius: 50%;
+      background: var(--text);
+      display: block;
+    }
+    .draw-canvas-box {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 16px 16px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .draw-canvas {
+      display: block;
+      width: 100%;
+      height: 240px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .draw-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+    .draw-placeholder.hidden { display: none; }
+
+    .sticky-drawing {
+      display: block;
+      width: 100%;
+      aspect-ratio: 480 / 260;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      padding: 4px;
+      margin-top: 8px;
+    }
+    .dash-sticky-drawing {
+      display: block;
+      width: 100%;
+      max-height: 76px;
+      aspect-ratio: 480 / 260;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      padding: 2px;
+    }
+
     /* =========================================================================
        4. VIEW 1: CALENDAR
        ========================================================================= */
@@ -2517,7 +2656,8 @@
             memberId: String(n.memberId || 'm1'),
             text: String(n.text || ''),
             pinned: toBool(n.pinned),
-            createdAt: n.createdAt || new Date().toISOString()
+            createdAt: n.createdAt || new Date().toISOString(),
+            drawing: String(n.drawing || '')
           }));
         }
 
@@ -3163,8 +3303,9 @@
               <div class="dash-card">
                 <div class="dash-card-head">
                   <h2 class="dash-card-title">📝 Family Notes</h2>
-                  <div style="display:flex;gap:6px;">
-                    <button class="dash-link-btn" onclick="openNoteModal('', '', true)">🎤 Speak</button>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                    <button class="dash-link-btn" onclick="openNoteModal('', '', 'draw')">✏️ Draw</button>
+                    <button class="dash-link-btn" onclick="openNoteModal('', '', 'voice')">🎤 Speak</button>
                     <button class="dash-link-btn" onclick="openNoteModal()">+ Note</button>
                     <button class="dash-link-btn" onclick="switchTab('notes')">Board →</button>
                   </div>
@@ -4762,6 +4903,76 @@
     /* =========================================================================
        11B. VIEW: FAMILY NOTES (Whiteboard & Sticky Notes)
        ========================================================================= */
+    const DRAW_W = 480;
+    const DRAW_H = 260;
+    const DRAW_COLORS = [
+      { id: 'ink', label: 'Auto Ink' },
+      { id: '#2563EB', label: 'Blue' },
+      { id: '#EF4444', label: 'Red' },
+      { id: '#10B981', label: 'Green' },
+      { id: '#F59E0B', label: 'Orange' },
+      { id: '#8B5CF6', label: 'Purple' },
+      { id: '#EC4899', label: 'Pink' }
+    ];
+    const DRAW_SIZES = [
+      { w: 3, dot: 5, label: 'Fine' },
+      { w: 6, dot: 10, label: 'Medium' },
+      { w: 12, dot: 16, label: 'Thick' }
+    ];
+
+    function parseDrawingData(drawingStr) {
+      if (!drawingStr) return [];
+      try {
+        const parsed = typeof drawingStr === 'string' ? JSON.parse(drawingStr) : drawingStr;
+        if (parsed && Array.isArray(parsed.s)) return parsed.s;
+      } catch (e) {}
+      return [];
+    }
+
+    function resolveStrokeColor(colorKey, forCanvas = false) {
+      if (!colorKey || colorKey === 'ink') {
+        if (forCanvas) {
+          return getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#1E242B';
+        }
+        return 'var(--text)';
+      }
+      return colorKey;
+    }
+
+    function buildSmoothSvgPath(pts) {
+      if (!Array.isArray(pts) || pts.length < 4) return '';
+      let d = `M ${pts[0]} ${pts[1]}`;
+      if (pts.length === 4) {
+        return `${d} L ${pts[2]} ${pts[3]}`;
+      }
+      for (let i = 2; i < pts.length - 2; i += 2) {
+        const mx = Math.round((pts[i] + pts[i + 2]) / 2);
+        const my = Math.round((pts[i + 1] + pts[i + 3]) / 2);
+        d += ` Q ${pts[i]} ${pts[i + 1]} ${mx} ${my}`;
+      }
+      const n = pts.length;
+      d += ` L ${pts[n - 2]} ${pts[n - 1]}`;
+      return d;
+    }
+
+    function renderDrawingSvg(drawingStr, className = 'sticky-drawing') {
+      const strokes = parseDrawingData(drawingStr);
+      if (!strokes.length) return '';
+
+      const shapes = strokes.map(s => {
+        const pts = Array.isArray(s.p) ? s.p : [];
+        if (pts.length < 2) return '';
+        const col = esc(resolveStrokeColor(s.c, false));
+        const w = toNum(s.w, 6);
+        if (pts.length < 4) {
+          return `<circle cx="${pts[0]}" cy="${pts[1]}" r="${Math.max(1.5, w / 2)}" fill="${col}" />`;
+        }
+        return `<path d="${buildSmoothSvgPath(pts)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" />`;
+      }).join('');
+
+      return `<svg class="${className}" viewBox="0 0 ${DRAW_W} ${DRAW_H}" preserveAspectRatio="xMidYMid meet" aria-label="Hand-drawn note">${shapes}</svg>`;
+    }
+
     function getSortedNotes() {
       const notes = Array.isArray(appData.notes) ? [...appData.notes] : [];
       return notes.sort((a, b) => {
@@ -4787,7 +4998,10 @@
         return `
           <div style="text-align:center;padding:16px 8px;">
             <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">No notes on the board yet.</div>
-            <button class="btn-secondary" style="min-height:36px;" onclick="openNoteModal()">+ Leave the first note</button>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn-secondary" style="min-height:36px;" onclick="openNoteModal('', '', 'draw')">✏️ Draw Note</button>
+              <button class="btn-secondary" style="min-height:36px;" onclick="openNoteModal()">+ Leave a note</button>
+            </div>
           </div>
         `;
       }
@@ -4795,6 +5009,7 @@
       const cards = topNotes.map(n => {
         const mem = getNoteMember(n.memberId);
         const bg = getStickyTint(mem.color);
+        const svgHtml = renderDrawingSvg(n.drawing, 'dash-sticky-drawing');
         return `
           <button class="dash-sticky" style="border-top-color:${mem.color};background:${bg};" onclick="openNoteModal('${esc(n.id)}')">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;">
@@ -4804,7 +5019,8 @@
               </span>
               ${n.pinned ? `<span title="Pinned" style="font-size:12px;">📌</span>` : ''}
             </div>
-            <div class="dash-sticky-text">${esc(n.text)}</div>
+            ${svgHtml}
+            ${n.text ? `<div class="dash-sticky-text">${esc(n.text)}</div>` : ''}
             <div style="font-size:11px;font-weight:700;color:var(--text-muted);">${esc(formatNoteTimestamp(n.createdAt))}</div>
           </button>
         `;
@@ -4819,6 +5035,7 @@
     function renderStickyCardHtml(n, showAuthor = true) {
       const mem = getNoteMember(n.memberId);
       const bg = getStickyTint(mem.color);
+      const svgHtml = renderDrawingSvg(n.drawing, 'sticky-drawing');
       return `
         <div class="sticky-note" style="border-top-color:${mem.color};background:${bg};">
           <div>
@@ -4839,7 +5056,10 @@
                 <button class="sticky-icon-btn del" onclick="deleteNote('${esc(n.id)}')" title="Delete note">✕</button>
               </div>
             </div>
-            <button class="sticky-body" style="margin-top:10px;" onclick="openNoteModal('${esc(n.id)}')">${esc(n.text)}</button>
+            <button class="sticky-body" style="margin-top:8px;" onclick="openNoteModal('${esc(n.id)}')">
+              ${n.text ? `<div>${esc(n.text)}</div>` : ''}
+              ${svgHtml}
+            </button>
           </div>
           <div class="sticky-foot">
             <span>${esc(formatNoteTimestamp(n.createdAt))}</span>
@@ -4868,6 +5088,8 @@
         }).join('')}
       ` : `<div style="font-size:14px;font-weight:700;color:var(--text-muted);">Each family member has their own color-coded note lane.</div>`;
 
+      const selectedFilterMember = ui.notesFilter !== 'all' ? esc(ui.notesFilter) : '';
+
       const toolbarHtml = `
         <div class="toolbar">
           <div class="toolbar-group">${filterPills}</div>
@@ -4876,8 +5098,9 @@
               <button class="seg-btn ${ui.notesView === 'board' ? 'active' : ''}" onclick="setNotesView('board')">Sticky Board</button>
               <button class="seg-btn ${ui.notesView === 'columns' ? 'active' : ''}" onclick="setNotesView('columns')">By Person</button>
             </div>
-            <button class="btn-secondary" onclick="openNoteModal('', '${ui.notesFilter !== 'all' ? esc(ui.notesFilter) : ''}', true)">🎤 Voice Note</button>
-            <button class="btn-primary" onclick="openNoteModal()">+ Leave Note</button>
+            <button class="btn-secondary" onclick="openNoteModal('', '${selectedFilterMember}', 'draw')">✏️ Draw</button>
+            <button class="btn-secondary" onclick="openNoteModal('', '${selectedFilterMember}', 'voice')">🎤 Voice</button>
+            <button class="btn-primary" onclick="openNoteModal('', '${selectedFilterMember}')">+ Leave Note</button>
           </div>
         </div>
       `;
@@ -4891,12 +5114,13 @@
         if (!filtered.length) {
           bodyHtml = `
             <div class="notes-board-wrap" style="display:flex;align-items:center;justify-content:center;">
-              <div class="settings-card" style="text-align:center;max-width:420px;">
+              <div class="settings-card" style="text-align:center;max-width:440px;">
                 <h3 class="settings-title">No Notes Here Yet</h3>
-                <p class="settings-desc">Leave a quick reminder, message, or question for the family—type it out or tap the microphone to speak!</p>
+                <p class="settings-desc">Leave a reminder, voice message, or finger-drawn doodle for the family!</p>
                 <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
-                  <button class="btn-secondary" onclick="openNoteModal('', '${ui.notesFilter !== 'all' ? esc(ui.notesFilter) : ''}', true)">🎤 Voice Note</button>
-                  <button class="btn-primary" onclick="openNoteModal('', '${ui.notesFilter !== 'all' ? esc(ui.notesFilter) : ''}')">+ Leave Note</button>
+                  <button class="btn-secondary" onclick="openNoteModal('', '${selectedFilterMember}', 'draw')">✏️ Draw</button>
+                  <button class="btn-secondary" onclick="openNoteModal('', '${selectedFilterMember}', 'voice')">🎤 Voice</button>
+                  <button class="btn-primary" onclick="openNoteModal('', '${selectedFilterMember}')">+ Leave Note</button>
                 </div>
               </div>
             </div>
@@ -4924,7 +5148,10 @@
                     <div class="chore-member-name">${esc(member.name)}</div>
                     <div class="chore-member-sub">${memberNotes.length} note${memberNotes.length === 1 ? '' : 's'}</div>
                   </div>
-                  <button class="star-badge" onclick="openNoteModal('', '${esc(member.id)}', true)" title="Voice Note">🎤</button>
+                  <div style="display:flex;gap:6px;">
+                    <button class="star-badge" onclick="openNoteModal('', '${esc(member.id)}', 'draw')" title="Draw Note">✏️</button>
+                    <button class="star-badge" onclick="openNoteModal('', '${esc(member.id)}', 'voice')" title="Voice Note">🎤</button>
+                  </div>
                 </div>
               </div>
               <div class="chore-list">${cardsHtml}</div>
@@ -4941,7 +5168,17 @@
       container.innerHTML = toolbarHtml + bodyHtml;
     }
 
-    function openNoteModal(noteId = '', prefillMemberId = '', autoStartVoice = false) {
+    // Finger-Drawing Whiteboard State (Vector Strokes)
+    const drawState = {
+      strokes: [],
+      activeStroke: null,
+      drawing: false,
+      color: 'ink',
+      width: 6,
+      mode: 'text'
+    };
+
+    function openNoteModal(noteId = '', prefillMemberId = '', initialMode = '') {
       stopNoteVoice();
       const existing = noteId ? (appData.notes || []).find(n => n.id === noteId) : null;
       const activeMembers = appData.members.filter(m => m.active);
@@ -4949,6 +5186,15 @@
       const selectedId = existing
         ? existing.memberId
         : (prefillMemberId || ui.lastNoteAuthorId || fallbackId);
+
+      const startVoice = initialMode === true || initialMode === 'voice';
+      const startDraw = initialMode === 'draw' || (existing && existing.drawing && !existing.text && !startVoice);
+      drawState.mode = startDraw ? 'draw' : 'text';
+      drawState.color = 'ink';
+      drawState.width = 6;
+      drawState.strokes = existing ? parseDrawingData(existing.drawing).map(s => ({ c: s.c, w: s.w, p: [...s.p] })) : [];
+      drawState.activeStroke = null;
+      drawState.drawing = false;
 
       const authorBtns = activeMembers.map(m => {
         const isSel = m.id === selectedId;
@@ -4959,6 +5205,17 @@
           </button>
         `;
       }).join('');
+
+      const colorBtns = DRAW_COLORS.map((c, idx) => {
+        const bg = c.id === 'ink' ? 'var(--text)' : c.id;
+        return `<button type="button" class="draw-color-btn ${idx === 0 ? 'selected' : ''}" style="background:${bg};" title="${c.label}" onclick="setDrawColor('${c.id}', this)"></button>`;
+      }).join('');
+
+      const sizeBtns = DRAW_SIZES.map(sz => `
+        <button type="button" class="draw-size-btn ${sz.w === drawState.width ? 'selected' : ''}" title="${sz.label}" onclick="setDrawSize(${sz.w}, this)">
+          <span class="draw-size-dot" style="width:${sz.dot}px;height:${sz.dot}px;"></span>
+        </button>
+      `).join('');
 
       showModal(`
         <div class="modal-header">
@@ -4971,7 +5228,20 @@
             <label class="form-label">Who is leaving this note?</label>
             <div class="author-picker">${authorBtns}</div>
           </div>
-          <div class="form-group">
+
+          <div class="note-mode-tabs">
+            <button type="button" id="tabNoteText" class="note-mode-tab ${!startDraw ? 'active' : ''}" onclick="switchNoteComposeMode('text')">
+              <span>⌨️ Type / 🎤 Speak</span>
+              <span id="tabTextDot" class="note-tab-dot ${existing && existing.text ? 'visible' : ''}"></span>
+            </button>
+            <button type="button" id="tabNoteDraw" class="note-mode-tab ${startDraw ? 'active' : ''}" onclick="switchNoteComposeMode('draw')">
+              <span>✏️ Draw with Finger</span>
+              <span id="tabDrawDot" class="note-tab-dot ${drawState.strokes.length ? 'visible' : ''}"></span>
+            </button>
+          </div>
+
+          <!-- Text & Voice Panel -->
+          <div id="noteTextPanel" class="form-group" style="${startDraw ? 'display:none;' : ''}">
             <div class="voice-row">
               <label class="form-label" style="margin:0;">Message</label>
               <button type="button" id="noteVoiceBtn" class="voice-btn" onclick="toggleNoteVoice()">
@@ -4979,9 +5249,26 @@
                 <span id="noteVoiceBtnLabel">Tap to Speak</span>
               </button>
             </div>
-            <textarea id="noteText" class="form-textarea" rows="4" required placeholder="Type or tap the microphone to speak your note...">${existing ? esc(existing.text) : ''}</textarea>
+            <textarea id="noteText" class="form-textarea" rows="4" oninput="updateNoteTabDots()" placeholder="Type or tap the microphone to speak your note...">${existing ? esc(existing.text) : ''}</textarea>
             <div id="noteVoiceStatus" class="voice-status"></div>
           </div>
+
+          <!-- Finger-Drawing Whiteboard Panel -->
+          <div id="noteDrawPanel" class="form-group" style="${!startDraw ? 'display:none;' : ''}">
+            <div class="draw-toolbar">
+              <div class="draw-colors">${colorBtns}</div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div class="draw-sizes">${sizeBtns}</div>
+                <button type="button" class="btn-secondary" style="min-height:34px;padding:0 10px;font-size:12px;" onclick="undoDrawStroke()" title="Undo last stroke">↩️ Undo</button>
+                <button type="button" class="btn-secondary" style="min-height:34px;padding:0 10px;font-size:12px;" onclick="clearDrawPad()" title="Clear drawing">Clear</button>
+              </div>
+            </div>
+            <div class="draw-canvas-box">
+              <canvas id="noteDrawCanvas" class="draw-canvas"></canvas>
+              <div id="drawPlaceholder" class="draw-placeholder ${drawState.strokes.length ? 'hidden' : ''}">Draw here with your finger or stylus ✏️</div>
+            </div>
+          </div>
+
           <div class="form-group">
             <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;cursor:pointer;">
               <input id="notePinned" type="checkbox" style="width:20px;height:20px;" ${existing ? (existing.pinned ? 'checked' : '') : 'checked'} />
@@ -4998,8 +5285,183 @@
         </form>
       `);
 
-      if (autoStartVoice) {
+      initNoteDrawPad();
+
+      if (startVoice) {
         startNoteVoice();
+      }
+    }
+
+    function switchNoteComposeMode(mode) {
+      drawState.mode = mode;
+      if (mode === 'draw') stopNoteVoice();
+
+      const textPanel = document.getElementById('noteTextPanel');
+      const drawPanel = document.getElementById('noteDrawPanel');
+      const tabText = document.getElementById('tabNoteText');
+      const tabDraw = document.getElementById('tabNoteDraw');
+
+      if (textPanel) textPanel.style.display = mode === 'text' ? '' : 'none';
+      if (drawPanel) drawPanel.style.display = mode === 'draw' ? '' : 'none';
+      if (tabText) tabText.classList.toggle('active', mode === 'text');
+      if (tabDraw) tabDraw.classList.toggle('active', mode === 'draw');
+
+      if (mode === 'draw') {
+        requestAnimationFrame(() => redrawNoteCanvas());
+      }
+    }
+
+    function updateNoteTabDots() {
+      const txt = document.getElementById('noteText');
+      const textDot = document.getElementById('tabTextDot');
+      const drawDot = document.getElementById('tabDrawDot');
+      const ph = document.getElementById('drawPlaceholder');
+      if (textDot && txt) textDot.classList.toggle('visible', txt.value.trim().length > 0);
+      if (drawDot) drawDot.classList.toggle('visible', drawState.strokes.length > 0);
+      if (ph) ph.classList.toggle('hidden', drawState.strokes.length > 0);
+    }
+
+    function setDrawColor(colorId, btn) {
+      drawState.color = colorId;
+      document.querySelectorAll('.draw-color-btn').forEach(b => b.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+    }
+
+    function setDrawSize(width, btn) {
+      drawState.width = width;
+      document.querySelectorAll('.draw-size-btn').forEach(b => b.classList.remove('selected'));
+      if (btn) btn.classList.add('selected');
+    }
+
+    function undoDrawStroke() {
+      if (!drawState.strokes.length) return;
+      drawState.strokes.pop();
+      redrawNoteCanvas();
+      updateNoteTabDots();
+    }
+
+    function clearDrawPad() {
+      drawState.strokes = [];
+      drawState.activeStroke = null;
+      redrawNoteCanvas();
+      updateNoteTabDots();
+    }
+
+    function serializeDrawingStrokes() {
+      if (!drawState.strokes.length) return '';
+      return JSON.stringify({ v: 1, s: drawState.strokes });
+    }
+
+    function getCanvasPoint(canvas, clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return { x: 0, y: 0 };
+      const x = Math.round(((clientX - rect.left) / rect.width) * DRAW_W);
+      const y = Math.round(((clientY - rect.top) / rect.height) * DRAW_H);
+      return {
+        x: Math.max(0, Math.min(DRAW_W, x)),
+        y: Math.max(0, Math.min(DRAW_H, y))
+      };
+    }
+
+    function redrawNoteCanvas() {
+      const canvas = document.getElementById('noteDrawCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.scale(canvas.width / DRAW_W, canvas.height / DRAW_H);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      drawState.strokes.forEach(s => {
+        const pts = s.p;
+        if (!pts || pts.length < 2) return;
+        const col = resolveStrokeColor(s.c, true);
+        const w = toNum(s.w, 6);
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
+        ctx.lineWidth = w;
+
+        if (pts.length < 4) {
+          ctx.beginPath();
+          ctx.arc(pts[0], pts[1], Math.max(1.5, w / 2), 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0], pts[1]);
+        for (let i = 2; i < pts.length - 2; i += 2) {
+          const mx = (pts[i] + pts[i + 2]) / 2;
+          const my = (pts[i + 1] + pts[i + 3]) / 2;
+          ctx.quadraticCurveTo(pts[i], pts[i + 1], mx, my);
+        }
+        const n = pts.length;
+        ctx.lineTo(pts[n - 2], pts[n - 1]);
+        ctx.stroke();
+      });
+    }
+
+    function initNoteDrawPad() {
+      const canvas = document.getElementById('noteDrawCanvas');
+      if (!canvas) return;
+
+      // Prevent iPad Safari from scrolling or bouncing while drawing with a finger
+      const blockTouchScroll = (e) => { e.preventDefault(); };
+      canvas.addEventListener('touchstart', blockTouchScroll, { passive: false });
+      canvas.addEventListener('touchmove', blockTouchScroll, { passive: false });
+
+      const startStroke = (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+        if (canvas.setPointerCapture && e.pointerId !== undefined) {
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        const pt = getCanvasPoint(canvas, e.clientX, e.clientY);
+        const stroke = { c: drawState.color, w: drawState.width, p: [pt.x, pt.y] };
+        drawState.strokes.push(stroke);
+        drawState.activeStroke = stroke;
+        drawState.drawing = true;
+        updateNoteTabDots();
+        redrawNoteCanvas();
+      };
+
+      const moveStroke = (e) => {
+        if (!drawState.drawing || !drawState.activeStroke) return;
+        e.preventDefault();
+        const pt = getCanvasPoint(canvas, e.clientX, e.clientY);
+        const pts = drawState.activeStroke.p;
+        const lastX = pts[pts.length - 2];
+        const lastY = pts[pts.length - 1];
+        // Compact point spacing keeps Google Sheets storage tiny while staying smooth
+        if (Math.hypot(pt.x - lastX, pt.y - lastY) < 3) return;
+        pts.push(pt.x, pt.y);
+        redrawNoteCanvas();
+      };
+
+      const endStroke = () => {
+        drawState.drawing = false;
+        drawState.activeStroke = null;
+      };
+
+      canvas.addEventListener('pointerdown', startStroke);
+      canvas.addEventListener('pointermove', moveStroke);
+      canvas.addEventListener('pointerup', endStroke);
+      canvas.addEventListener('pointercancel', endStroke);
+
+      if (drawState.mode === 'draw') {
+        requestAnimationFrame(() => redrawNoteCanvas());
       }
     }
 
@@ -5041,8 +5503,20 @@
       const textarea = document.getElementById('noteText');
       if (!textarea) return;
 
+      const isWindows = /Windows/i.test(navigator.userAgent);
+      const fallbackTip = isWindows
+        ? 'Tip: Use Google Chrome, or press Win + H (or tap 🎤 on the touch keyboard) to dictate!'
+        : 'Tip: Tap the 🎤 microphone key on your iPad keyboard to dictate!';
+
+      // Web Speech API requires HTTPS (e.g., your github.io link, not a local file:// copy)
+      if (!window.isSecureContext) {
+        updateVoiceUI(false, 'Open your https:// GitHub Pages link for Tap to Speak to work.');
+        textarea.focus();
+        return;
+      }
+
       if (!SpeechRec) {
-        updateVoiceUI(false, 'Tip: Tap the 🎤 microphone key on your iPad keyboard to dictate!');
+        updateVoiceUI(false, `This browser doesn't support Tap to Speak. ${fallbackTip}`);
         textarea.focus();
         return;
       }
@@ -5053,7 +5527,7 @@
         const rec = new SpeechRec();
         rec.lang = navigator.language || 'en-US';
         rec.interimResults = true;
-        rec.continuous = false; // Most reliable mode on iPad Safari (avoids duplicate text)
+        rec.continuous = false; // Most reliable across iPad Safari and desktop Chrome/Edge
         rec.maxAlternatives = 1;
 
         voiceState.recognition = rec;
@@ -5077,16 +5551,31 @@
           } else {
             textarea.value = `${voiceState.baseText} ${transcript}`;
           }
+          updateNoteTabDots();
         };
 
         rec.onerror = (event) => {
           voiceState.listening = false;
           voiceState.recognition = null;
-          let msg = 'Could not hear that — tap Speak to try again.';
+          let msg = `Could not hear that (${event.error || 'unknown'}) — tap Speak to try again.`;
           if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-            msg = 'Microphone blocked. Allow mic access in Settings, or use the 🎤 key on your keyboard.';
+            msg = isWindows
+              ? 'Mic blocked — click the icon left of the address bar to Allow Microphone, and check Windows Settings → Privacy → Microphone.'
+              : 'Microphone blocked. Allow mic access in Settings, or use the 🎤 key on your keyboard.';
+          } else if (event.error === 'audio-capture') {
+            msg = isWindows
+              ? 'No microphone detected — check the F4 mic mute key on your Lenovo or Windows Sound settings.'
+              : 'No microphone detected on this device.';
+          } else if (event.error === 'network') {
+            msg = isWindows
+              ? 'Browser speech service unavailable (common in Edge/Brave). Try Google Chrome or press Win + H.'
+              : 'Speech service needs an internet connection — try again in a moment.';
           } else if (event.error === 'no-speech') {
-            msg = 'No speech detected — tap Speak and try again!';
+            msg = isWindows
+              ? 'No voice heard — make sure the F4 mic mute key is off, then tap Speak again.'
+              : 'No speech detected — tap Speak and try again!';
+          } else if (event.error === 'aborted') {
+            msg = '';
           }
           updateVoiceUI(false, msg);
         };
@@ -5105,7 +5594,7 @@
       } catch (err) {
         voiceState.listening = false;
         voiceState.recognition = null;
-        updateVoiceUI(false, 'Tip: Tap the 🎤 microphone key on your iPad keyboard to dictate!');
+        updateVoiceUI(false, fallbackTip);
       }
     }
 
@@ -5138,8 +5627,18 @@
       stopNoteVoice();
       const memberId = document.getElementById('noteAuthorId').value;
       const text = document.getElementById('noteText').value.trim();
+      const drawing = serializeDrawingStrokes();
       const pinned = document.getElementById('notePinned').checked;
-      if (!text) return;
+
+      if (!text && !drawing) {
+        showToast('Type, speak, or draw something first!', true);
+        return;
+      }
+
+      if (drawing.length > 45000) {
+        showToast('Drawing is too detailed for Google Sheets — tap Undo or Clear a few strokes.', true);
+        return;
+      }
 
       ui.lastNoteAuthorId = memberId;
       if (!Array.isArray(appData.notes)) appData.notes = [];
@@ -5150,13 +5649,14 @@
         if (!target) return;
         target.memberId = memberId;
         target.text = text;
+        target.drawing = drawing;
         target.pinned = pinned;
         closeModal();
         renderActiveView();
         showToast('Note updated');
 
         await postMutation(
-          { action: 'updateNote', note: { id: target.id, memberId, text, pinned } },
+          { action: 'updateNote', note: { id: target.id, memberId, text, drawing, pinned } },
           () => { appData.notes = prev; }
         );
       } else {
@@ -5164,6 +5664,7 @@
           id: 'n' + Date.now(),
           memberId,
           text,
+          drawing,
           pinned,
           createdAt: new Date().toISOString()
         };
