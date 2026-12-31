@@ -5347,9 +5347,35 @@
       updateNoteTabDots();
     }
 
+    function simplifyStrokePoints(pts, minDist) {
+      if (!Array.isArray(pts) || pts.length <= 4) return pts;
+      const out = [pts[0], pts[1]];
+      let lx = pts[0];
+      let ly = pts[1];
+      for (let i = 2; i < pts.length - 2; i += 2) {
+        const x = pts[i];
+        const y = pts[i + 1];
+        if (Math.hypot(x - lx, y - ly) >= minDist) {
+          out.push(x, y);
+          lx = x;
+          ly = y;
+        }
+      }
+      out.push(pts[pts.length - 2], pts[pts.length - 1]);
+      return out;
+    }
+
     function serializeDrawingStrokes() {
       if (!drawState.strokes.length) return '';
-      return JSON.stringify({ v: 1, s: drawState.strokes });
+      let strokes = drawState.strokes.map(s => ({ c: s.c, w: s.w, p: simplifyStrokePoints(s.p, 4) }));
+      let json = JSON.stringify({ v: 1, s: strokes });
+      // Progressively simplify if a very detailed drawing gets close to Sheets' cell limit
+      for (const dist of [7, 11, 16, 24]) {
+        if (json.length <= 32000) break;
+        strokes = strokes.map(s => ({ c: s.c, w: s.w, p: simplifyStrokePoints(s.p, dist) }));
+        json = JSON.stringify({ v: 1, s: strokes });
+      }
+      return json;
     }
 
     function getCanvasPoint(canvas, clientX, clientY) {
@@ -5445,7 +5471,7 @@
         const lastX = pts[pts.length - 2];
         const lastY = pts[pts.length - 1];
         // Compact point spacing keeps Google Sheets storage tiny while staying smooth
-        if (Math.hypot(pt.x - lastX, pt.y - lastY) < 3) return;
+        if (Math.hypot(pt.x - lastX, pt.y - lastY) < 4) return;
         pts.push(pt.x, pt.y);
         redrawNoteCanvas();
       };
@@ -6079,7 +6105,7 @@
       t.textContent = msg;
       t.className = `toast open ${isError ? 'error' : ''}`;
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('open'), 3200);
+      toastTimer = setTimeout(() => t.classList.remove('open'), isError ? 6500 : 3200);
     }
 
     /* =========================================================================
