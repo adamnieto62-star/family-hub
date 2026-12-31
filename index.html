@@ -925,6 +925,217 @@
     }
 
     /* =========================================================================
+       3D. VIEW: FAMILY NOTES (Whiteboard & Sticky Notes)
+       ========================================================================= */
+    .notes-board-wrap {
+      flex: 1;
+      overflow-y: auto;
+      background-color: var(--surface);
+      background-image: radial-gradient(var(--border) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      min-height: 0;
+    }
+
+    .sticky-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .sticky-note {
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      border-top-width: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 165px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .sticky-note:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+    .sticky-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sticky-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .sticky-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sticky-body {
+      font-size: calc(15px * var(--text-scale));
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+      text-align: left;
+      width: 100%;
+    }
+
+    .sticky-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .sticky-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sticky-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .sticky-icon-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .sticky-icon-btn.pinned { color: var(--warning); background: var(--warning-soft); }
+    .sticky-icon-btn.del:hover { background: var(--danger-soft); color: var(--danger); }
+
+    .dash-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .dash-sticky {
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      border-top-width: 5px;
+      padding: 12px 13px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 104px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s;
+    }
+    .dash-sticky:active { transform: scale(0.97); }
+
+    .dash-sticky-text {
+      font-size: calc(13px * var(--text-scale));
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-wrap;
+    }
+
+    .author-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .author-pick-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+    }
+    .author-pick-btn:active { transform: scale(0.96); }
+    .author-pick-btn.selected { color: #FFFFFF; border-color: transparent; }
+
+    /* Speech-to-Text Voice Dictation Controls */
+    .voice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .voice-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    [data-theme="dark"] .voice-btn { color: var(--accent); }
+    .voice-btn:active { transform: scale(0.95); }
+    .voice-btn.listening {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+      animation: voicePulse 1.3s ease-in-out infinite;
+    }
+    @keyframes voicePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+    .voice-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 6px;
+      min-height: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .voice-status.listening { color: var(--danger); }
+
+    /* =========================================================================
        4. VIEW 1: CALENDAR
        ========================================================================= */
     .cal-range-label {
@@ -1619,6 +1830,11 @@
         <span>Calendar</span>
       </button>
 
+      <button class="nav-btn" data-tab="notes" onclick="switchTab('notes')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 012-2h12a2 2 0 012 2v9l-5 5H6a2 2 0 01-2-2V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 19v-4a1 1 0 011-1h4"/></svg>
+        <span>Notes</span>
+      </button>
+
       <button class="nav-btn" data-tab="routines" onclick="switchTab('routines')">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
         <span>Routines</span>
@@ -1708,6 +1924,7 @@
         <section id="view-rewards" class="view-section"></section>
         <section id="view-mealplan" class="view-section"></section>
         <section id="view-lists" class="view-section"></section>
+        <section id="view-notes" class="view-section"></section>
         <section id="view-settings" class="view-section"></section>
       </main>
     </div>
@@ -1816,6 +2033,11 @@
           { id: 'l3', listName: 'Groceries', text: 'Whole grain bread', done: true },
           { id: 'l4', listName: 'Household To-Do', text: 'Change HVAC air filter', done: false },
           { id: 'l5', listName: 'Household To-Do', text: 'Water porch plants', done: false }
+        ],
+        notes: [
+          { id: 'n1', memberId: 'm1', text: 'Left fresh coffee in the pot — have a great day everyone!', pinned: true, createdAt: offsetISO(0, 7, 15) },
+          { id: 'n2', memberId: 'm2', text: 'Don\'t forget the library books are due tomorrow afternoon.', pinned: true, createdAt: offsetISO(0, 9, 30) },
+          { id: 'n3', memberId: 'm3', text: 'Can we play a board game after dinner tonight?', pinned: false, createdAt: offsetISO(0, 15, 45) }
         ],
         rewards: [
           { id: 'rw1', title: 'Ice Cream Trip', emoji: '🍦', cost: 10, note: 'Pick your favorite scoop!' },
@@ -1967,6 +2189,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.members)) {
+            if (!Array.isArray(parsed.notes)) parsed.notes = demo.notes;
             if (!Array.isArray(parsed.rewards)) parsed.rewards = demo.rewards;
             if (!Array.isArray(parsed.redemptions)) parsed.redemptions = [];
             if (!Array.isArray(parsed.countdowns)) parsed.countdowns = demo.countdowns;
@@ -1997,6 +2220,9 @@
       routinePeriod: 'Auto', // 'Auto' | 'Morning' | 'Night' | 'Both'
       choreFilter: 'All Day', // 'All Day' | 'Morning' | 'Afternoon' | 'Evening'
       mealMode: 'dinner', // 'dinner' | 'full'
+      notesView: 'board', // 'board' | 'columns'
+      notesFilter: 'all', // 'all' | memberId
+      lastNoteAuthorId: null,
       selectedShopperId: null,
       weatherData: null,
       syncState: 'demo', // 'demo' | 'syncing' | 'connected' | 'error'
@@ -2079,6 +2305,29 @@
         minute: '2-digit',
         hour12: !prefs.clock24h
       });
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = String(hex || '#3B82F6').replace('#', '').trim();
+      const full = clean.length === 3
+        ? clean.split('').map(ch => ch + ch).join('')
+        : clean.padEnd(6, '0').slice(0, 6);
+      const r = parseInt(full.slice(0, 2), 16) || 59;
+      const g = parseInt(full.slice(2, 4), 16) || 130;
+      const b = parseInt(full.slice(4, 6), 16) || 246;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function formatNoteTimestamp(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const todayKey = toLocalDateKey(new Date());
+      const noteKey = toLocalDateKey(d);
+      if (noteKey === todayKey) return `Today · ${formatClockTime(d)}`;
+      const yest = new Date();
+      yest.setDate(yest.getDate() - 1);
+      if (noteKey === toLocalDateKey(yest)) return `Yesterday · ${formatClockTime(d)}`;
+      return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
     }
 
     function getKnownCalendars() {
@@ -2261,6 +2510,16 @@
         appData.lists.forEach(item => {
           if (item.listName && !customListNames.includes(item.listName)) customListNames.push(item.listName);
         });
+
+        if (Array.isArray(data.notes)) {
+          appData.notes = data.notes.map(n => ({
+            id: String(n.id || ''),
+            memberId: String(n.memberId || 'm1'),
+            text: String(n.text || ''),
+            pinned: toBool(n.pinned),
+            createdAt: n.createdAt || new Date().toISOString()
+          }));
+        }
 
         if (data.mealPlan && Array.isArray(data.mealPlan.days)) {
           appData.mealPlan = {
@@ -2631,6 +2890,7 @@
         rewards: 'Star Rewards Store',
         mealplan: 'Weekly Meal Plan',
         lists: 'Lists',
+        notes: 'Family Notes',
         settings: 'Settings'
       };
       document.getElementById('headerTitle').textContent = titles[tab];
@@ -2645,6 +2905,7 @@
       else if (ui.tab === 'rewards') renderRewards();
       else if (ui.tab === 'mealplan') renderMealPlan();
       else if (ui.tab === 'lists') renderLists();
+      else if (ui.tab === 'notes') renderNotes();
       else if (ui.tab === 'settings') renderSettings();
     }
 
@@ -2867,7 +3128,7 @@
 
           <!-- 2-Column Easy-to-Read Bento Layout -->
           <div class="dash-grid">
-            <!-- Left Column: Today's Schedule + Today's Meal -->
+            <!-- Left Column: Today's Schedule + Today's Meal + Weather -->
             <div class="dash-col">
               <div class="dash-card">
                 <div class="dash-card-head">
@@ -2887,16 +3148,28 @@
                 </div>
                 ${mealHtml}
               </div>
-            </div>
 
-            <!-- Right Column: Weather + Kids' Routine + Chores & Stars -->
-            <div class="dash-col">
               <div class="dash-card">
                 <div class="dash-card-head">
                   <h2 class="dash-card-title">🌤️ Weather · ${esc(city)}</h2>
                   <button class="dash-link-btn" onclick="openWeatherModal()">5-Day Details</button>
                 </div>
                 ${weatherBodyHtml}
+              </div>
+            </div>
+
+            <!-- Right Column: Family Notes + Kids' Routine + Chores & Stars -->
+            <div class="dash-col">
+              <div class="dash-card">
+                <div class="dash-card-head">
+                  <h2 class="dash-card-title">📝 Family Notes</h2>
+                  <div style="display:flex;gap:6px;">
+                    <button class="dash-link-btn" onclick="openNoteModal('', '', true)">🎤 Speak</button>
+                    <button class="dash-link-btn" onclick="openNoteModal()">+ Note</button>
+                    <button class="dash-link-btn" onclick="switchTab('notes')">Board →</button>
+                  </div>
+                </div>
+                ${renderDashboardNotesHtml()}
               </div>
 
               <div class="dash-card">
@@ -4487,6 +4760,453 @@
     }
 
     /* =========================================================================
+       11B. VIEW: FAMILY NOTES (Whiteboard & Sticky Notes)
+       ========================================================================= */
+    function getSortedNotes() {
+      const notes = Array.isArray(appData.notes) ? [...appData.notes] : [];
+      return notes.sort((a, b) => {
+        if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+        return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+      });
+    }
+
+    function getNoteMember(memberId) {
+      return appData.members.find(m => m.id === memberId)
+        || appData.members.find(m => m.active)
+        || { id: 'm1', name: 'Family', color: '#3B82F6' };
+    }
+
+    function getStickyTint(color) {
+      const isDark = getEffectiveTheme() === 'dark';
+      return hexToRgba(color, isDark ? 0.16 : 0.10);
+    }
+
+    function renderDashboardNotesHtml() {
+      const topNotes = getSortedNotes().slice(0, 4);
+      if (!topNotes.length) {
+        return `
+          <div style="text-align:center;padding:16px 8px;">
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">No notes on the board yet.</div>
+            <button class="btn-secondary" style="min-height:36px;" onclick="openNoteModal()">+ Leave the first note</button>
+          </div>
+        `;
+      }
+
+      const cards = topNotes.map(n => {
+        const mem = getNoteMember(n.memberId);
+        const bg = getStickyTint(mem.color);
+        return `
+          <button class="dash-sticky" style="border-top-color:${mem.color};background:${bg};" onclick="openNoteModal('${esc(n.id)}')">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:${mem.color};">
+                <span style="width:8px;height:8px;border-radius:50%;background:${mem.color};"></span>
+                ${esc(mem.name)}
+              </span>
+              ${n.pinned ? `<span title="Pinned" style="font-size:12px;">📌</span>` : ''}
+            </div>
+            <div class="dash-sticky-text">${esc(n.text)}</div>
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);">${esc(formatNoteTimestamp(n.createdAt))}</div>
+          </button>
+        `;
+      }).join('');
+
+      return `<div class="dash-notes-grid">${cards}</div>`;
+    }
+
+    function setNotesView(mode) { ui.notesView = mode; renderNotes(); }
+    function setNotesFilter(id) { ui.notesFilter = id; renderNotes(); }
+
+    function renderStickyCardHtml(n, showAuthor = true) {
+      const mem = getNoteMember(n.memberId);
+      const bg = getStickyTint(mem.color);
+      return `
+        <div class="sticky-note" style="border-top-color:${mem.color};background:${bg};">
+          <div>
+            <div class="sticky-head">
+              ${showAuthor ? `
+                <div class="sticky-author">
+                  <span class="sticky-dot" style="background:${mem.color};">${esc(mem.name.charAt(0).toUpperCase())}</span>
+                  <span>${esc(mem.name)}</span>
+                </div>
+              ` : `
+                <span style="font-size:11px;font-weight:800;color:${mem.color};text-transform:uppercase;letter-spacing:0.04em;">
+                  ${n.pinned ? '📌 Pinned' : 'Note'}
+                </span>
+              `}
+              <div class="sticky-actions">
+                <button class="sticky-icon-btn ${n.pinned ? 'pinned' : ''}" onclick="toggleNotePin('${esc(n.id)}')" title="${n.pinned ? 'Unpin note' : 'Pin to top & Dashboard'}">📌</button>
+                <button class="sticky-icon-btn" onclick="openNoteModal('${esc(n.id)}')" title="Edit note">✏️</button>
+                <button class="sticky-icon-btn del" onclick="deleteNote('${esc(n.id)}')" title="Delete note">✕</button>
+              </div>
+            </div>
+            <button class="sticky-body" style="margin-top:10px;" onclick="openNoteModal('${esc(n.id)}')">${esc(n.text)}</button>
+          </div>
+          <div class="sticky-foot">
+            <span>${esc(formatNoteTimestamp(n.createdAt))}</span>
+            ${n.pinned && showAuthor ? `<span style="color:var(--warning);">Pinned</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNotes() {
+      const container = document.getElementById('view-notes');
+      const activeMembers = appData.members.filter(m => m.active);
+      const sortedNotes = getSortedNotes();
+
+      const filterPills = ui.notesView === 'board' ? `
+        <button class="filter-pill ${ui.notesFilter === 'all' ? 'active' : ''}" onclick="setNotesFilter('all')">All (${sortedNotes.length})</button>
+        ${activeMembers.map(m => {
+          const active = ui.notesFilter === m.id;
+          const count = sortedNotes.filter(n => n.memberId === m.id).length;
+          return `
+            <button class="filter-pill ${active ? 'active' : ''}" style="${active ? `background:${m.color};color:#FFFFFF;` : ''}" onclick="setNotesFilter('${esc(m.id)}')">
+              <span class="dot" style="background:${active ? '#FFFFFF' : m.color};"></span>
+              ${esc(m.name)} (${count})
+            </button>
+          `;
+        }).join('')}
+      ` : `<div style="font-size:14px;font-weight:700;color:var(--text-muted);">Each family member has their own color-coded note lane.</div>`;
+
+      const toolbarHtml = `
+        <div class="toolbar">
+          <div class="toolbar-group">${filterPills}</div>
+          <div class="toolbar-group">
+            <div class="segmented">
+              <button class="seg-btn ${ui.notesView === 'board' ? 'active' : ''}" onclick="setNotesView('board')">Sticky Board</button>
+              <button class="seg-btn ${ui.notesView === 'columns' ? 'active' : ''}" onclick="setNotesView('columns')">By Person</button>
+            </div>
+            <button class="btn-secondary" onclick="openNoteModal('', '${ui.notesFilter !== 'all' ? esc(ui.notesFilter) : ''}', true)">🎤 Voice Note</button>
+            <button class="btn-primary" onclick="openNoteModal()">+ Leave Note</button>
+          </div>
+        </div>
+      `;
+
+      let bodyHtml = '';
+      if (ui.notesView === 'board') {
+        const filtered = ui.notesFilter === 'all'
+          ? sortedNotes
+          : sortedNotes.filter(n => n.memberId === ui.notesFilter);
+
+        if (!filtered.length) {
+          bodyHtml = `
+            <div class="notes-board-wrap" style="display:flex;align-items:center;justify-content:center;">
+              <div class="settings-card" style="text-align:center;max-width:420px;">
+                <h3 class="settings-title">No Notes Here Yet</h3>
+                <p class="settings-desc">Leave a quick reminder, message, or question for the family—type it out or tap the microphone to speak!</p>
+                <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                  <button class="btn-secondary" onclick="openNoteModal('', '${ui.notesFilter !== 'all' ? esc(ui.notesFilter) : ''}', true)">🎤 Voice Note</button>
+                  <button class="btn-primary" onclick="openNoteModal('', '${ui.notesFilter !== 'all' ? esc(ui.notesFilter) : ''}')">+ Leave Note</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div class="notes-board-wrap">
+              <div class="sticky-grid">${filtered.map(n => renderStickyCardHtml(n, true)).join('')}</div>
+            </div>
+          `;
+        }
+      } else {
+        const colClass = `cols-${Math.min(Math.max(activeMembers.length, 1), 4)}`;
+        const colsHtml = activeMembers.map(member => {
+          const memberNotes = sortedNotes.filter(n => n.memberId === member.id);
+          const cardsHtml = memberNotes.length
+            ? memberNotes.map(n => renderStickyCardHtml(n, false)).join('')
+            : `<div class="event-empty" style="padding:28px 0;">No notes from ${esc(member.name)} yet</div>`;
+
+          return `
+            <div class="chore-col">
+              <div class="chore-col-header" style="background:linear-gradient(135deg, ${member.color}, ${member.color}DD);">
+                <div class="chore-col-top" style="margin-bottom:0;">
+                  <div>
+                    <div class="chore-member-name">${esc(member.name)}</div>
+                    <div class="chore-member-sub">${memberNotes.length} note${memberNotes.length === 1 ? '' : 's'}</div>
+                  </div>
+                  <button class="star-badge" onclick="openNoteModal('', '${esc(member.id)}', true)" title="Voice Note">🎤</button>
+                </div>
+              </div>
+              <div class="chore-list">${cardsHtml}</div>
+              <div class="chore-col-footer">
+                <button class="chore-add-inline" onclick="openNoteModal('', '${esc(member.id)}')">+ Leave Note as ${esc(member.name)}</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        bodyHtml = `<div class="chores-grid ${colClass}">${colsHtml}</div>`;
+      }
+
+      container.innerHTML = toolbarHtml + bodyHtml;
+    }
+
+    function openNoteModal(noteId = '', prefillMemberId = '', autoStartVoice = false) {
+      stopNoteVoice();
+      const existing = noteId ? (appData.notes || []).find(n => n.id === noteId) : null;
+      const activeMembers = appData.members.filter(m => m.active);
+      const fallbackId = (activeMembers[0] && activeMembers[0].id) || 'm1';
+      const selectedId = existing
+        ? existing.memberId
+        : (prefillMemberId || ui.lastNoteAuthorId || fallbackId);
+
+      const authorBtns = activeMembers.map(m => {
+        const isSel = m.id === selectedId;
+        return `
+          <button type="button" class="author-pick-btn ${isSel ? 'selected' : ''}" data-color="${esc(m.color)}" style="${isSel ? `background:${m.color};` : ''}" onclick="selectNoteAuthor('${esc(m.id)}', '${esc(m.color)}', this)">
+            <span class="dot" style="width:9px;height:9px;border-radius:50%;background:${isSel ? '#FFFFFF' : m.color};"></span>
+            ${esc(m.name)}
+          </button>
+        `;
+      }).join('');
+
+      showModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">${existing ? 'Edit Family Note' : 'Leave a Family Note'}</h3>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitNote(event, '${existing ? esc(existing.id) : ''}')">
+          <input type="hidden" id="noteAuthorId" value="${esc(selectedId)}" />
+          <div class="form-group">
+            <label class="form-label">Who is leaving this note?</label>
+            <div class="author-picker">${authorBtns}</div>
+          </div>
+          <div class="form-group">
+            <div class="voice-row">
+              <label class="form-label" style="margin:0;">Message</label>
+              <button type="button" id="noteVoiceBtn" class="voice-btn" onclick="toggleNoteVoice()">
+                <span>🎤</span>
+                <span id="noteVoiceBtnLabel">Tap to Speak</span>
+              </button>
+            </div>
+            <textarea id="noteText" class="form-textarea" rows="4" required placeholder="Type or tap the microphone to speak your note...">${existing ? esc(existing.text) : ''}</textarea>
+            <div id="noteVoiceStatus" class="voice-status"></div>
+          </div>
+          <div class="form-group">
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;cursor:pointer;">
+              <input id="notePinned" type="checkbox" style="width:20px;height:20px;" ${existing ? (existing.pinned ? 'checked' : '') : 'checked'} />
+              📌 Pin to top &amp; Dashboard
+            </label>
+          </div>
+          <div class="modal-actions" style="${existing ? 'justify-content:space-between;' : ''}">
+            ${existing ? `<button type="button" class="btn-danger" onclick="deleteNote('${esc(existing.id)}', true)">Delete</button>` : ''}
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+              <button type="submit" class="btn-primary">${existing ? 'Save Changes' : 'Post Note'}</button>
+            </div>
+          </div>
+        </form>
+      `);
+
+      if (autoStartVoice) {
+        startNoteVoice();
+      }
+    }
+
+    // Speech-to-Text Engine (Web Speech API — works in iPad Safari, Chrome & Edge)
+    const voiceState = {
+      recognition: null,
+      listening: false,
+      baseText: ''
+    };
+
+    function getSpeechRecognitionCtor() {
+      return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    }
+
+    function updateVoiceUI(isListening, statusText = '') {
+      const btn = document.getElementById('noteVoiceBtn');
+      const lbl = document.getElementById('noteVoiceBtnLabel');
+      const status = document.getElementById('noteVoiceStatus');
+      if (btn && lbl) {
+        btn.classList.toggle('listening', isListening);
+        lbl.textContent = isListening ? 'Listening... Tap to Stop' : 'Tap to Speak';
+      }
+      if (status) {
+        status.classList.toggle('listening', isListening);
+        status.textContent = statusText;
+      }
+    }
+
+    function toggleNoteVoice() {
+      if (voiceState.listening) {
+        stopNoteVoice();
+      } else {
+        startNoteVoice();
+      }
+    }
+
+    function startNoteVoice() {
+      const SpeechRec = getSpeechRecognitionCtor();
+      const textarea = document.getElementById('noteText');
+      if (!textarea) return;
+
+      if (!SpeechRec) {
+        updateVoiceUI(false, 'Tip: Tap the 🎤 microphone key on your iPad keyboard to dictate!');
+        textarea.focus();
+        return;
+      }
+
+      stopNoteVoice();
+
+      try {
+        const rec = new SpeechRec();
+        rec.lang = navigator.language || 'en-US';
+        rec.interimResults = true;
+        rec.continuous = false; // Most reliable mode on iPad Safari (avoids duplicate text)
+        rec.maxAlternatives = 1;
+
+        voiceState.recognition = rec;
+        voiceState.listening = true;
+        voiceState.baseText = textarea.value.trim();
+
+        updateVoiceUI(true, '🎙️ Listening... speak your note out loud!');
+
+        rec.onresult = (event) => {
+          let transcript = '';
+          for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          transcript = transcript.trim();
+          if (!transcript) return;
+
+          // Capitalize first letter if starting a fresh note
+          if (!voiceState.baseText) {
+            transcript = transcript.charAt(0).toUpperCase() + transcript.slice(1);
+            textarea.value = transcript;
+          } else {
+            textarea.value = `${voiceState.baseText} ${transcript}`;
+          }
+        };
+
+        rec.onerror = (event) => {
+          voiceState.listening = false;
+          voiceState.recognition = null;
+          let msg = 'Could not hear that — tap Speak to try again.';
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            msg = 'Microphone blocked. Allow mic access in Settings, or use the 🎤 key on your keyboard.';
+          } else if (event.error === 'no-speech') {
+            msg = 'No speech detected — tap Speak and try again!';
+          }
+          updateVoiceUI(false, msg);
+        };
+
+        rec.onend = () => {
+          const wasListening = voiceState.listening;
+          voiceState.listening = false;
+          voiceState.recognition = null;
+          if (wasListening) {
+            const hasText = textarea && textarea.value.trim().length > 0;
+            updateVoiceUI(false, hasText ? '✓ Got it! Tap Speak to add more, or Post Note.' : '');
+          }
+        };
+
+        rec.start();
+      } catch (err) {
+        voiceState.listening = false;
+        voiceState.recognition = null;
+        updateVoiceUI(false, 'Tip: Tap the 🎤 microphone key on your iPad keyboard to dictate!');
+      }
+    }
+
+    function stopNoteVoice() {
+      if (voiceState.recognition) {
+        const rec = voiceState.recognition;
+        voiceState.listening = false;
+        voiceState.recognition = null;
+        try { rec.stop(); } catch (e) {}
+      }
+      updateVoiceUI(false, '');
+    }
+
+    function selectNoteAuthor(memberId, color, btn) {
+      document.getElementById('noteAuthorId').value = memberId;
+      document.querySelectorAll('.author-pick-btn').forEach(b => {
+        b.classList.remove('selected');
+        b.style.background = '';
+        const dot = b.querySelector('.dot');
+        if (dot) dot.style.background = b.dataset.color || '#3B82F6';
+      });
+      btn.classList.add('selected');
+      btn.style.background = color;
+      const dot = btn.querySelector('.dot');
+      if (dot) dot.style.background = '#FFFFFF';
+    }
+
+    async function submitNote(e, existingId) {
+      e.preventDefault();
+      stopNoteVoice();
+      const memberId = document.getElementById('noteAuthorId').value;
+      const text = document.getElementById('noteText').value.trim();
+      const pinned = document.getElementById('notePinned').checked;
+      if (!text) return;
+
+      ui.lastNoteAuthorId = memberId;
+      if (!Array.isArray(appData.notes)) appData.notes = [];
+      const prev = appData.notes.map(n => ({ ...n }));
+
+      if (existingId) {
+        const target = appData.notes.find(n => n.id === existingId);
+        if (!target) return;
+        target.memberId = memberId;
+        target.text = text;
+        target.pinned = pinned;
+        closeModal();
+        renderActiveView();
+        showToast('Note updated');
+
+        await postMutation(
+          { action: 'updateNote', note: { id: target.id, memberId, text, pinned } },
+          () => { appData.notes = prev; }
+        );
+      } else {
+        const note = {
+          id: 'n' + Date.now(),
+          memberId,
+          text,
+          pinned,
+          createdAt: new Date().toISOString()
+        };
+        appData.notes.unshift(note);
+        closeModal();
+        renderActiveView();
+        showToast('Note posted to board!');
+
+        await postMutation(
+          { action: 'addNote', note },
+          () => { appData.notes = prev; }
+        );
+      }
+    }
+
+    async function toggleNotePin(noteId) {
+      const note = (appData.notes || []).find(n => n.id === noteId);
+      if (!note) return;
+      const prevPinned = note.pinned;
+      note.pinned = !note.pinned;
+      renderActiveView();
+      showToast(note.pinned ? 'Note pinned to top' : 'Note unpinned');
+
+      await postMutation(
+        { action: 'toggleNotePin', noteId },
+        () => { note.pinned = prevPinned; }
+      );
+    }
+
+    async function deleteNote(noteId, shouldCloseModal = false) {
+      const prev = [...(appData.notes || [])];
+      appData.notes = prev.filter(n => n.id !== noteId);
+      if (shouldCloseModal) closeModal();
+      renderActiveView();
+      showToast('Note removed');
+
+      await postMutation(
+        { action: 'deleteNote', noteId },
+        () => { appData.notes = prev; }
+      );
+    }
+
+    /* =========================================================================
        12. VIEW 6: SETTINGS
        ========================================================================= */
     function renderSettings() {
@@ -4844,6 +5564,7 @@
     }
 
     function closeModal() {
+      stopNoteVoice();
       document.getElementById('modalBackdrop').classList.remove('open');
     }
 
